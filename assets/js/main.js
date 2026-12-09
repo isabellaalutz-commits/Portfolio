@@ -77,6 +77,15 @@
     reduce ? panel.classList.add('is-in') : io.observe(panel);
   }
 
+  // My Work filters
+  const wf = document.querySelectorAll('[data-filter]');
+  wf.forEach(b => b.addEventListener('click', () => {
+    wf.forEach(x => x.classList.toggle('is-on', x === b));
+    let n = 0;
+    document.querySelectorAll('.wcard').forEach(c => { const on = b.dataset.filter === 'all' || c.dataset.cat.split(' ').includes(b.dataset.filter); c.classList.toggle('is-hidden', !on); if (on) { n++; c.classList.add('is-in'); } });
+    const cnt = document.querySelector('[data-count]'); if (cnt) cnt.textContent = String(n).padStart(2, '0');
+  }));
+
   if (reduce || !fine) return;
 
   // Custom cursor (difference blend)

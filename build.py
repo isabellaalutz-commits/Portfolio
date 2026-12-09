@@ -378,17 +378,36 @@ def case_page(c, nxt):
 """ + footer(compact=True)
 
 
+WORK_FILTERS = [("all", "All"), ("product", "Product &amp; UX"), ("web", "Web &amp; Brand"), ("lead", "Leadership")]
+WORK_CATS = {"ferrum": "product web", "interschool": "product", "casa-aurelia": "web", "idric": "web lead"}
+
+
 def work_page():
-    return head("My Work — Isabella Lutz", "Case studies by Isabella Lutz: product design, design systems and web across B2B SaaS, e-commerce and data products.") + nav("light") + f"""<main class="workpage">
-  <h1 class="workpage__title"><span class="line-mask"><span>My <em>Work</em></span></span></h1>
-  <div class="workpage__intro">
-    <span class="eyebrow eyebrow--dot">Case studies</span>
-    <p data-reveal>Four products, start to finish: the problem, the decisions that shaped them and what shipped.</p>
-  </div>
-  <section class="cases cases--page" id="work">
-{''.join(case_row(c, i) for i, c in enumerate(CASES))}  </section>
+    pills = "".join(f'<button class="wfilter{" is-on" if k == "all" else ""}" data-filter="{k}">{t}</button>' for k, t in WORK_FILTERS)
+    cards = "".join(f"""    <a class="wcard" href="/work/{c['slug']}" data-cat="{WORK_CATS[c['slug']]}" data-reveal style="--d:{(i % 2) * .1:.1f}s">
+      <div class="wcard__img"><img src="/assets/img/work/{c['slug']}.webp" alt="{c['name']} mockup" width="1500" height="1000" loading="{'eager' if i < 2 else 'lazy'}"></div>
+      <div class="wcard__row"><h2>{c['name']}</h2><span>/{i + 1:02d}</span></div>
+      <p>{c['sub'].replace('<br>', ' ')}.</p>
+      <div class="wcard__tags">{''.join(f'<span>{t}</span>' for t in c['tags'])}</div>
+    </a>
+""" for i, c in enumerate(CASES))
+    return head("My Work — Isabella Lutz", "Case studies by Isabella Lutz: product design, design systems and web across B2B SaaS, e-commerce and data products.") + nav("dark") + f"""<main class="workpage">
+  <section class="workpage__hero">
+    <h1 class="workpage__title"><span class="line-mask"><span>My <em>Work</em></span></span></h1>
+    <p data-reveal>Product, web and brand work from eight years in agencies and my own studio — plus the operations, QA and team leadership behind it.</p>
+    <div class="wfilters" role="group" aria-label="Filter case studies">{pills}</div>
+  </section>
+  <section class="workpage__grid" id="work">
+    <span class="eyebrow">Case studies · <span data-count>{len(CASES):02d}</span></span>
+    <div class="wgrid">
+{cards}    </div>
+  </section>
+  <section class="workpage__cta">
+    <h2>Like what you see? <em>Let’s talk.</em></h2>
+    <a class="cta-circle" href="/contact" data-magnetic>Let’s Talk&nbsp;&nbsp;↗</a>
+  </section>
 </main>
-""" + footer()
+""" + footer(compact=True)
 
 
 def write(path, html):
