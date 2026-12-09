@@ -71,68 +71,10 @@
     else { addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true }); paint(); }
   }
 
-  // Skill pills: fall into a heap (like letters dropped on a table)
-  const heap = document.querySelector('[data-heap]');
-  if (heap) {
-    const tags = [...heap.querySelectorAll('.tag')];
-    let seed = 7; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
-    let placed = null;
-    const layout = () => {
-      seed = 7;
-      const W = heap.clientWidth, H = heap.clientHeight, pad = Math.max(12, W * 0.02), small = W < 600, ts = small ? .45 : 1, step = small ? 1.05 : .9;
-      const order = tags.map((t, i) => [t, rnd()]).sort((a, b) => a[1] - b[1]).map(a => a[0]);
-      const out = []; let x = pad + rnd() * 30, row = 0, y = H - pad;
-      order.forEach(t => {
-        t.style.transform = 'none';
-        const w = t.offsetWidth, h = t.offsetHeight;
-        if (x + w > W - pad) { row++; x = pad + rnd() * 60; }
-        const yy = H - pad - h - row * h * step - (row ? rnd() * 6 : 0);
-        const tilt = (row === 0 ? (rnd() - .5) * 6 : (rnd() - .5) * (row > 1 ? 34 : 20)) * ts;
-        out.push({ t, x, y: yy, r: tilt });
-        x += w + (small ? 4 + rnd() * 8 : rnd() * 18 - 4);
-      });
-      return out;
-    };
-    const drop = (animate) => {
-      placed = layout();
-      placed.forEach(({ t, x, y, r }, i) => {
-        t.style.left = x + 'px'; t.style.top = y + 'px';
-        const end = `rotate(${r}deg)`;
-        t.classList.add('is-set');
-        if (!animate || reduce || !t.animate) { t.style.transform = end; return; }
-        const fall = -(y + t.offsetHeight + 80);
-        t.style.transform = end;
-        t.animate([
-          { transform: `translateY(${fall}px) rotate(${r * 3 + (i % 2 ? 40 : -40)}deg)`, opacity: 1 },
-          { transform: `translateY(0) rotate(${r}deg)`, offset: .62, easing: 'ease-out' },
-          { transform: `translateY(-${14 + (i % 3) * 6}px) rotate(${r * 0.6}deg)`, offset: .8, easing: 'ease-in' },
-          { transform: end }
-        ], { duration: 1100 + (i % 4) * 90, delay: i * 70, easing: 'cubic-bezier(.55,0,.75,.4)', fill: 'backwards' });
-      });
-    };
-    tags.forEach(t => {
-      t.addEventListener('pointerenter', () => { if (!placed || !t.animate) return; const p = placed.find(o => o.t === t); t.animate([{ transform: `rotate(${p.r}deg)` }, { transform: `translateY(-14px) rotate(${-p.r * .5}deg)` }, { transform: `rotate(${p.r}deg)` }], { duration: 520, easing: 'cubic-bezier(.2,.7,.2,1)' }); });
-    });
-    let done = false;
-    const hio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !done) { done = true; drop(true); hio.disconnect(); } }), { threshold: 0.35 });
-    hio.observe(heap);
-    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (done) drop(false); }, 200); });
-    heap.addEventListener('click', () => { if (done) drop(true); });
-  }
-
-  // Skills: image follows the hovered row
-  const sk = document.querySelector('[data-skills]');
-  if (sk) {
-    const media = sk.querySelector('.skills__media'); const img = media && media.querySelector('img');
-    sk.querySelectorAll('.skills__list li').forEach(li => {
-      li.addEventListener('pointerenter', () => {
-        if (!img) return;
-        if (!img.src.endsWith(li.dataset.img)) img.src = li.dataset.img;
-        const y = li.getBoundingClientRect().top - media.getBoundingClientRect().top - 60;
-        img.style.setProperty('--y', Math.max(0, y) + 'px'); media.classList.add('is-on');
-      });
-    });
-    sk.querySelector('.skills__list').addEventListener('pointerleave', () => media && media.classList.remove('is-on'));
+  const panel = document.querySelector('[data-panel]');
+  if (panel) {
+    panel.querySelectorAll('.tag').forEach((t, i) => t.style.setProperty('--f', (5 + (i % 5) * 0.8).toFixed(1) + 's'));
+    reduce ? panel.classList.add('is-in') : io.observe(panel);
   }
 
   if (reduce || !fine) return;

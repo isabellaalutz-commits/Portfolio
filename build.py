@@ -140,7 +140,7 @@ def home():
       <div class="pcard__bottom"><h3>{t}</h3><p>{d}</p></div>
     </article>
 """ for i, (t, d, c) in enumerate(STEPS))
-    skills = "".join(f'<li data-img="/assets/img/skills/s{i % 10}.webp"><span>/{i + 1:02d}</span>{s}<i aria-hidden="true"></i></li>' for i, s in enumerate(SKILLS))
+    skills = "".join(f'<li><span>/{i + 1:02d}</span>{s}<i aria-hidden="true"></i></li>' for i, s in enumerate(SKILLS))
     stats = "".join(f'<div class="stat" data-reveal style="--d:{i * .1:.1f}s"><strong>{a}</strong><span>{b}</span></div>' for i, (a, b) in enumerate(STATS))
     return head("Isabella Lutz — Product Designer & Design Lead", "Designing products that work — and leading the teams that ship them. Product design, design systems and team leadership across B2B SaaS, e-commerce and data products.") + nav("dark") + f"""<main>
 <section class="hero">
@@ -177,7 +177,7 @@ def home():
 
 <section class="work" aria-labelledby="work-title">
   <h2 class="work__title" id="work-title" data-reveal>[The Work That <em>Excites</em> Me]</h2>
-  <div class="panel" data-heap><div class="panel__grid"></div>{tags}</div>
+  <div class="panel" data-panel><div class="panel__grid"></div>{tags}</div>
 </section>
 
 <section class="cases" id="work">
@@ -196,7 +196,6 @@ def home():
     <h2 class="skills__title"><span class="line-mask"><span>My skills help</span></span><span class="line-mask" style="--d:.08s"><span>me with this</span></span></h2>
   </div>
   <div class="skills__body">
-    <div class="skills__media" aria-hidden="true"><img alt="" src="/assets/img/skills/s0.webp" width="800" height="600"></div>
     <ul class="skills__list">{skills}</ul>
   </div>
 </section>
