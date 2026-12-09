@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Tiny static-site builder: assembles pages from shared partials.
 Run `python3 build.py` after editing; it writes index.html, contact/index.html and work/*/index.html."""
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -47,6 +48,17 @@ STATS = [("8+", "Years in UX and product design"), ("17", "People led across des
          ("8", "Products designed for a Business Intelligence unit"), ("15+", "Accounts that bought the diagnostic I designed, in a few months")]
 
 
+def words(text):
+    """Split a statement into word spans for the scroll-colour effect. *word marks italics."""
+    out = []
+    for w in text.split():
+        if w.startswith("*"):
+            out.append(f'<span class="w"><em>{w[1:]}</em></span>')
+        else:
+            out.append(f'<span class="w">{w}</span>')
+    return " ".join(out)
+
+
 def head(title, desc):
     return f"""<!doctype html>
 <html lang="en">
@@ -59,9 +71,13 @@ def head(title, desc):
 <meta property="og:description" content="{desc}">
 <link rel="preload" href="/assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/css/main.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23cdc8e8'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1e1e1e">
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
 """
 
 
@@ -71,8 +87,6 @@ def nav(theme):
   <a class="nav__brand" href="/">Isabella Lutz ®</a>
   <nav class="nav__links" aria-label="Main">
     <a href="/#about">About Me</a>
-    <a href="/#work">My Work</a>
-    <span class="nav__clock" data-clock="">09:41 AM  ART</span>
     <a class="pill {pill}" href="/contact">Let’s Talk</a>
   </nav>
 </header>
@@ -124,7 +138,7 @@ def home():
       <div class="pcard__bottom"><h3>{t}</h3><p>{d}</p></div>
     </article>
 """ for i, (t, d, c) in enumerate(STEPS))
-    skills = "".join(f"<li><span>/{i + 1:02d}</span>{s}</li>" for i, s in enumerate(SKILLS))
+    skills = "".join(f'<li data-img="/assets/img/skills/s{i % 10}.webp"><span>/{i + 1:02d}</span>{s}<i aria-hidden="true"></i></li>' for i, s in enumerate(SKILLS))
     stats = "".join(f'<div class="stat" data-reveal style="--d:{i * .1:.1f}s"><strong>{a}</strong><span>{b}</span></div>' for i, (a, b) in enumerate(STATS))
     return head("Isabella Lutz — Product Designer & Design Lead", "Designing products that work — and leading the teams that ship them. Product design, design systems and team leadership across B2B SaaS, e-commerce and data products.") + nav("dark") + f"""<main>
 <section class="hero">
@@ -147,13 +161,13 @@ def home():
 </section>
 
 <section class="about" id="about">
-  <h2 class="about__statement" data-reveal>Part designer, part team lead, part <em>quality obsessive.</em> I turn messy operations into products people can actually use.</h2>
+  <h2 class="about__statement" data-words>{words("Part designer, part team lead, part *quality *obsessive. I turn messy operations into products people can actually use.")}</h2>
   <div class="about__grid">
     <span class="eyebrow">[&nbsp;&nbsp;Info</span>
     <div class="about__copy" data-reveal>
       <p>I’m a product designer and design lead with eight years in B2B products, e-commerce and data tools — from a multi-module SaaS platform to the analytics dashboards clients received.</p>
       <p>I’ve led teams of 7 and 17, built a QA function from zero and designed a diagnostic my agency sold to 15+ accounts. I design — and I make sure it ships.</p>
-      <a href="/contact">My story&nbsp;&nbsp;→</a>
+      <a class="u-link" href="/contact">My story</a>
     </div>
     <div class="photo" data-reveal>Your photo</div>
   </div>
@@ -161,7 +175,7 @@ def home():
 
 <section class="work" aria-labelledby="work-title">
   <h2 class="work__title" id="work-title" data-reveal>[The Work That <em>Excites</em> Me]</h2>
-  <div class="panel"><div class="panel__grid"></div>{tags}<span class="dots panel__mark" aria-hidden="true"></span></div>
+  <div class="panel" data-heap><div class="panel__grid"></div>{tags}</div>
 </section>
 
 <section class="cases" id="work">
@@ -174,10 +188,15 @@ def home():
 {steps}  </div>
 </section>
 
-<section class="skills">
-  <span class="eyebrow">Skills</span>
-  <h2 data-reveal>My skills help<br>me with this</h2>
-  <ul class="skills__list">{skills}</ul>
+<section class="skills" data-skills>
+  <div class="skills__head">
+    <span class="eyebrow eyebrow--dot">Skills</span>
+    <h2 class="skills__title"><span class="line-mask"><span>My skills help</span></span><span class="line-mask" style="--d:.08s"><span>me with this</span></span></h2>
+  </div>
+  <div class="skills__body">
+    <div class="skills__media" aria-hidden="true"><img alt="" src="/assets/img/skills/s0.webp" width="800" height="600"></div>
+    <ul class="skills__list">{skills}</ul>
+  </div>
 </section>
 
 <section class="experience">
@@ -222,6 +241,36 @@ def soon(c):
 """ + footer(compact=True)
 
 
+CASE_META = json.loads((ROOT / "assets/cases/index.json").read_text(encoding="utf-8"))
+
+
+def case_page(c, nxt):
+    secs = CASE_META[c["slug"]]
+    hero = secs[0]
+    figs = []
+    for i, sec in enumerate(secs):
+        n = f"{i:02d}"
+        src = f"/assets/cases/{c['slug']}/{n}"
+        eager = 'fetchpriority="high"' if i == 0 else 'loading="lazy" decoding="async"'
+        img = (f'<img src="{src}-sm.webp" srcset="{src}-sm.webp 1440w, {src}.webp 2880w" sizes="100vw" '
+               f'width="{sec["w"]}" height="{sec["h"]}" alt="{c["name"]} case study — {sec["name"].split("·")[-1].strip()}" {eager}>')
+        if i == 0:
+            top = 40 / sec["h"] * 100
+            figs.append(f'<div class="case-sec case-sec--hero">{img}<a class="case-sec__back" href="/#work" style="top:{top:.2f}%" aria-label="Back to all work"></a></div>')
+        else:
+            figs.append(f'<div class="case-sec" data-reveal>{img}</div>')
+    return head(f"{c['name']} — Case study · Isabella Lutz", c["sub"].replace("<br>", " ") + ".") + nav("dark") + f"""<main class="case">
+<h1 class="sr-only">{c['name']} — case study</h1>
+{chr(10).join(figs)}
+<a class="next-case" href="/work/{nxt['slug']}" style="--c:{nxt['c']};--fg:{nxt['fg']}">
+  <span class="eyebrow">Next case</span>
+  <span class="next-case__title">{nxt['name']}</span>
+  <span class="next-case__sub">{nxt['sub'].replace('<br>', ' ')}&nbsp;&nbsp;→</span>
+</a>
+</main>
+""" + footer(compact=True)
+
+
 def write(path, html):
     p = ROOT / path; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(html, encoding="utf-8"); print("wrote", path)
 
@@ -229,5 +278,5 @@ def write(path, html):
 if __name__ == "__main__":
     write("index.html", home())
     write("contact/index.html", contact())
-    for c in CASES:
-        write(f"work/{c['slug']}/index.html", soon(c))
+    for i, c in enumerate(CASES):
+        write(f"work/{c['slug']}/index.html", case_page(c, CASES[(i + 1) % len(CASES)]))

@@ -1,0 +1,385 @@
+{
+"ferrum": [
+{
+"name": "01 · Hero",
+"w": 1440,
+"h": 1581
+},
+{
+"name": "02 · Overview",
+"w": 1440,
+"h": 720
+},
+{
+"name": "Visual · Studio Display — Calculator",
+"w": 1440,
+"h": 909
+},
+{
+"name": "03 · One buyer, two products",
+"w": 1440,
+"h": 316
+},
+{
+"name": "User journey · Ferrum",
+"w": 1440,
+"h": 970
+},
+{
+"name": "Part 1",
+"w": 1440,
+"h": 590
+},
+{
+"name": "User flow · Ferrum site",
+"w": 1440,
+"h": 1100
+},
+{
+"name": "The store · full pages",
+"w": 1440,
+"h": 2076
+},
+{
+"name": "Decision 01",
+"w": 1440,
+"h": 3206
+},
+{
+"name": "Decision 02",
+"w": 1440,
+"h": 1995
+},
+{
+"name": "Decision 03",
+"w": 1440,
+"h": 2320
+},
+{
+"name": "Decision 04",
+"w": 1440,
+"h": 1239
+},
+{
+"name": "Visual · iPhone 18 Pro — Calculator",
+"w": 1440,
+"h": 900
+},
+{
+"name": "Part 2",
+"w": 1440,
+"h": 590
+},
+{
+"name": "User flow · Ferrum CRM",
+"w": 1440,
+"h": 1100
+},
+{
+"name": "Decision 05",
+"w": 1440,
+"h": 2073
+},
+{
+"name": "Decision 06",
+"w": 1440,
+"h": 2139
+},
+{
+"name": "Decision 07",
+"w": 1440,
+"h": 1360
+},
+{
+"name": "Visual · iPhone 13 — CRM menu",
+"w": 1440,
+"h": 900
+},
+{
+"name": "System · intro",
+"w": 1440,
+"h": 424
+},
+{
+"name": "DS · Color",
+"w": 1440,
+"h": 1448
+},
+{
+"name": "DS · Components · Site",
+"w": 1440,
+"h": 1717
+},
+{
+"name": "DS · Components · CRM",
+"w": 1440,
+"h": 2634
+},
+{
+"name": "Outcome & reflection",
+"w": 1440,
+"h": 940
+}
+],
+"interschool": [
+{
+"name": "01 · Hero",
+"w": 1440,
+"h": 1587
+},
+{
+"name": "02 · Overview",
+"w": 1440,
+"h": 800
+},
+{
+"name": "03 · Before & after",
+"w": 1440,
+"h": 1435
+},
+{
+"name": "03 Role map",
+"w": 1440,
+"h": 885
+},
+{
+"name": "User flows · InterSchool",
+"w": 1440,
+"h": 1160
+},
+{
+"name": "Visual · iPhone 17 Pro — Pagos",
+"w": 1440,
+"h": 1080
+},
+{
+"name": "04 Scope",
+"w": 1440,
+"h": 938
+},
+{
+"name": "05 Information architecture",
+"w": 1440,
+"h": 1050
+},
+{
+"name": "05 · Key decisions",
+"w": 1440,
+"h": 474
+},
+{
+"name": "Decision 01",
+"w": 1440,
+"h": 1270
+},
+{
+"name": "Decision 02",
+"w": 1440,
+"h": 1783
+},
+{
+"name": "Decision 03",
+"w": 1440,
+"h": 2070
+},
+{
+"name": "System · intro",
+"w": 1440,
+"h": 424
+},
+{
+"name": "04 Inside",
+"w": 1440,
+"h": 1054
+},
+{
+"name": "07 Accessibility",
+"w": 1440,
+"h": 751
+},
+{
+"name": "11 Simple components",
+"w": 1440,
+"h": 1126
+},
+{
+"name": "Outcome & reflection",
+"w": 1440,
+"h": 1616
+}
+],
+"casa-aurelia": [
+{
+"name": "01 · Hero",
+"w": 1440,
+"h": 1315
+},
+{
+"name": "02 · Overview",
+"w": 1440,
+"h": 720
+},
+{
+"name": "Visual · Home overview",
+"w": 1440,
+"h": 837
+},
+{
+"name": "03 · Who it’s for",
+"w": 1440,
+"h": 1028
+},
+{
+"name": "Visual · iPhone pair",
+"w": 1440,
+"h": 900
+},
+{
+"name": "04 · How it works",
+"w": 1440,
+"h": 2878
+},
+{
+"name": "05 · Key decisions",
+"w": 1440,
+"h": 386
+},
+{
+"name": "05.01 · Decision",
+"w": 1440,
+"h": 1896
+},
+{
+"name": "05.02 · Decision",
+"w": 1440,
+"h": 1909
+},
+{
+"name": "05.03 · Decision",
+"w": 1440,
+"h": 1861
+},
+{
+"name": "Visual · Hand iPhone",
+"w": 1440,
+"h": 930
+},
+{
+"name": "09a · Color",
+"w": 1440,
+"h": 286
+},
+{
+"name": "09a · Color band",
+"w": 1440,
+"h": 380
+},
+{
+"name": "09b · Type",
+"w": 1440,
+"h": 1134
+},
+{
+"name": "09c · Components",
+"w": 1440,
+"h": 1072
+},
+{
+"name": "07 · More templates",
+"w": 1440,
+"h": 684
+},
+{
+"name": "08 · Outcome & reflection",
+"w": 1440,
+"h": 1308
+}
+],
+"idric": [
+{
+"name": "01 · Hero",
+"w": 1440,
+"h": 1551
+},
+{
+"name": "02 · Overview",
+"w": 1440,
+"h": 780
+},
+{
+"name": "03 Problem",
+"w": 1440,
+"h": 975
+},
+{
+"name": "Visual · iPhone — Home mobile",
+"w": 1440,
+"h": 900
+},
+{
+"name": "04 · How it works",
+"w": 1440,
+"h": 424
+},
+{
+"name": "04 Information architecture",
+"w": 1440,
+"h": 1110
+},
+{
+"name": "05 User flows",
+"w": 1440,
+"h": 975
+},
+{
+"name": "06 Structure",
+"w": 1440,
+"h": 1050
+},
+{
+"name": "05 · Key decisions",
+"w": 1440,
+"h": 444
+},
+{
+"name": "Decision 01",
+"w": 1440,
+"h": 2083
+},
+{
+"name": "Decision 02",
+"w": 1440,
+"h": 1397
+},
+{
+"name": "Decision 03",
+"w": 1440,
+"h": 1677
+},
+{
+"name": "Visual · Hand iPhone — ManageEngine",
+"w": 1440,
+"h": 900
+},
+{
+"name": "System · intro",
+"w": 1440,
+"h": 336
+},
+{
+"name": "11 Typography & colors",
+"w": 1440,
+"h": 1050
+},
+{
+"name": "07 · Same components, every page",
+"w": 1440,
+"h": 1181
+},
+{
+"name": "Outcome & reflection",
+"w": 1440,
+"h": 872
+}
+]
+}
