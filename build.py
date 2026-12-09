@@ -60,6 +60,7 @@ def words(text):
 
 
 def head(title, desc):
+    V = VERSION
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -70,7 +71,7 @@ def head(title, desc):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <link rel="preload" href="/assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/main.css?v={V}">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -86,7 +87,7 @@ def nav(theme):
     return f"""<header class="nav nav--{theme}">
   <a class="nav__brand" href="/">Isabella Lutz ®</a>
   <nav class="nav__links" aria-label="Main">
-    <a href="/#about">About Me</a>
+    <a href="/#work">My Work</a>
     <a class="pill {pill}" href="/contact">Let’s Talk</a>
   </nav>
 </header>
@@ -94,6 +95,7 @@ def nav(theme):
 
 
 def footer(compact=False):
+    V = VERSION
     big = "" if compact else f"""
   <h2 class="display footer__title" data-reveal>[ Design <em>that ships.</em><br>Teams that <em>deliver.</em> ]</h2>
   <div class="footer__row">
@@ -109,7 +111,7 @@ def footer(compact=False):
   <div class="footer__meta"><span>©2026 | Isabella Lutz</span><span data-clock="Time: ">Time: 09:41 AM  ART</span></div>
   <p class="footer__word" aria-hidden="true">isabella lutz</p>
 </footer>
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v={V}" defer></script>
 </body>
 </html>
 """
@@ -241,7 +243,79 @@ def soon(c):
 """ + footer(compact=True)
 
 
+import hashlib
+VERSION = hashlib.md5(b"".join((ROOT / f).read_bytes() for f in ["assets/css/main.css", "assets/js/main.js"])).hexdigest()[:8]
 CASE_META = json.loads((ROOT / "assets/cases/index.json").read_text(encoding="utf-8"))
+
+
+def _lum(h):
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    f = lambda v: v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+
+
+def _contrast(a, b):
+    la, lb = sorted((_lum(a), _lum(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+CA_COLORS = [  # name, hex, text colour on it, role (only where the case documents one)
+    ("Noche 900", "#040F2D", "#FFFFFF", ""), ("Noche 800", "#0B1A44", "#FFFFFF", ""), ("Noche 700", "#1B2A57", "#FFFFFF", ""),
+    ("Latón 500", "#877B59", "#FFFFFF", "Primary buttons and accents"), ("Latón 300", "#B8AC86", "#040F2D", ""),
+    ("Piedra 100", "#EEF0EE", "#040F2D", ""), ("Tinta 300", "#A9AFC2", "#040F2D", ""), ("Verde 600", "#2F6B4F", "#FFFFFF", ""),
+    ("Rojo 600", "#9B2C2C", "#FFFFFF", ""),
+]
+
+
+def ca_color_band():
+    out = []
+    for i, (n, h, fg, role) in enumerate(CA_COLORS):
+        r = _contrast(h, fg)
+        grade = "AAA" if r >= 7 else "AA" if r >= 4.5 else "AA large" if r >= 3 else "Below AA"
+        on = "white" if fg == "#FFFFFF" else "Noche 900"
+        meta = f"{h}&nbsp;&nbsp;·&nbsp;&nbsp;{role}" if role else h
+        out.append(f"""<button class="swatch{' is-open' if i == 3 else ''}" style="--sw:{h};--fg:{fg}" aria-expanded="{'true' if i == 3 else 'false'}">
+  <span class="swatch__n">{i + 1:02d}</span><span class="swatch__hex">{h}</span>
+  <span class="swatch__info"><strong>{n}</strong><span>{meta}</span><em>{grade} · {r:.1f}:1 with {on} text</em></span>
+</button>""")
+    return '<div class="case-sec ca-band" data-band>' + "".join(out) + "</div>"
+
+
+CA_TYPE = [  # label, role, css, sample text (Avenir on the live site)
+    ("Texto/Base · 15", "Body copy", "font-weight:400;font-size:15px;max-width:453px", "Casa Aurelia cría doberman, pastor alemán y malinois belga en el campo, en México. Pocas camadas al año, padres a la vista y cada animal con su nombre y su linaje."),
+    ("Texto/Light · 15", "Long reads", "font-weight:300;font-size:15px;letter-spacing:1px;max-width:333px", "Criamos en el campo, con los padres a la vista. Puedes visitarnos antes de decidir."),
+    ("Botón/Base · 16", "Buttons", "font-weight:500;font-size:16px", "Explorar ejemplares"),
+    ("Eyebrow/Sección · 14", "Section labels", "font-weight:500;font-size:14px;letter-spacing:2.8px;text-transform:uppercase", "Nuestras razas"),
+    ("Dato/Etiqueta · 16", "Data labels in profiles", "font-weight:300;font-size:16px;letter-spacing:.4px", "Tipo"),
+    ("Dato/Valor · 15", "Data values in profiles", "font-weight:800;font-size:15px;letter-spacing:1px", "Raza principal"),
+    ("Pestaña/Activa · 16", "Active tab", "font-weight:800;font-size:16px", "Perfil"),
+    ("Pie/Legal · 12", "Footer and legal", "font-weight:400;font-size:12px", "© 2026 Casa Aurelia. Todos los derechos reservados."),
+]
+CA_SIZES = {"base": 465, "light": 345, "btn": 157, "eyebrow": 169, "label": 56, "value": 123, "tab": 51, "legal": 298, "sabon": 529, "avenir": 226}
+
+
+def ca_type():
+    t = "/assets/cases/casa-aurelia/type/"
+    img = lambda k: f'<img src="{t}{k}.webp" alt="" style="width:{CA_SIZES[k]}px" loading="lazy">'
+    styles = "".join(f'<li><span class="tl__dash"></span><span class="tl__name">{lab}</span><span class="tl__sample"><span class="avenir" style="{css}">{txt}</span></span><span class="tl__role">{role}</span></li>' for lab, role, css, txt in CA_TYPE)
+    sabon_sizes = "".join(f'<li><span class="tl__dash"></span><span class="tl__name">Sabon · Regular · {px}</span><span class="tl__sample"><img src="{t}sabon.webp" alt="" style="width:{w}px" loading="lazy"></span><span class="tl__role">{role}</span></li>'
+                          for px, w, role in [(128, 529, ""), (24, 100, "")])
+    return f"""<div class="case-sec ca-type">
+  <img class="ca-type__head" src="{t}head-sm.webp" srcset="{t}head-sm.webp 1440w, {t}head.webp 2880w" sizes="100vw" width="1440" height="326" alt="Type: a classic serif for names, a quiet sans for everything else." loading="lazy">
+  <div class="tl" data-typelist>
+    <div class="tl__fam">
+      <button class="tl__row" aria-expanded="false"><span class="tl__n">01</span><span class="tl__sample">{img('sabon')}<b>Sabon</b></span><span class="tl__meta">Names, titles and numbers<small>Regular · 24 to 128 px <i>▾</i></small></span></button>
+      <ul class="tl__styles">{sabon_sizes}</ul>
+    </div>
+    <div class="tl__fam is-open">
+      <button class="tl__row" aria-expanded="true"><span class="tl__n">02</span><span class="tl__sample"><span class="avenir" style="font-size:14px;letter-spacing:2.8px;text-transform:uppercase">Nuestros ejemplares</span><b>Avenir</b></span><span class="tl__meta">Body, labels, data and buttons<small>Light, Roman, Medium, Heavy · 12 to 16 px <i>▾</i></small></span></button>
+      <ul class="tl__styles">{styles}</ul>
+    </div>
+  </div>
+</div>"""
+
+
+CUSTOM_SECTIONS = {"casa-aurelia": {12: ca_color_band, 13: ca_type}}
 
 
 def case_page(c, nxt):
@@ -249,6 +323,9 @@ def case_page(c, nxt):
     hero = secs[0]
     figs = []
     for i, sec in enumerate(secs):
+        custom = CUSTOM_SECTIONS.get(c["slug"], {}).get(i)
+        if custom:
+            figs.append(custom()); continue
         n = f"{i:02d}"
         src = f"/assets/cases/{c['slug']}/{n}"
         eager = 'fetchpriority="high"' if i == 0 else 'loading="lazy" decoding="async"'
@@ -262,10 +339,9 @@ def case_page(c, nxt):
     return head(f"{c['name']} — Case study · Isabella Lutz", c["sub"].replace("<br>", " ") + ".") + nav("dark") + f"""<main class="case">
 <h1 class="sr-only">{c['name']} — case study</h1>
 {chr(10).join(figs)}
-<a class="next-case" href="/work/{nxt['slug']}" style="--c:{nxt['c']};--fg:{nxt['fg']}">
-  <span class="eyebrow">Next case</span>
-  <span class="next-case__title">{nxt['name']}</span>
-  <span class="next-case__sub">{nxt['sub'].replace('<br>', ' ')}&nbsp;&nbsp;→</span>
+<a class="next-case" href="/work/{nxt['slug']}">
+  <span class="next-case__label">Next case</span>
+  <span class="next-case__title">{nxt['name']}<span class="next-case__arrow" aria-hidden="true">→</span></span>
 </a>
 </main>
 """ + footer(compact=True)

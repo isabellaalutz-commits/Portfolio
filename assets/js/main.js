@@ -31,6 +31,30 @@
   }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('[data-reveal], .line-mask').forEach(el => reduce ? el.classList.add('is-in') : io.observe(el));
 
+  // Sticky header: hides on scroll down, comes back on scroll up
+  const navEl = document.querySelector('.nav');
+  if (navEl) {
+    let last = scrollY, nt = false;
+    const upd = () => {
+      nt = false; const y = scrollY;
+      if (y < 80) { navEl.classList.remove('is-hidden', 'is-pinned'); }
+      else if (y > last + 4) { navEl.classList.add('is-hidden'); }
+      else if (y < last - 4) { navEl.classList.remove('is-hidden'); navEl.classList.add('is-pinned'); }
+      last = y;
+    };
+    addEventListener('scroll', () => { if (!nt) { nt = true; requestAnimationFrame(upd); } }, { passive: true });
+  }
+
+  // Casa Aurelia: colour band opens on hover / tap; type families open on click
+  document.querySelectorAll('[data-band]').forEach(band => {
+    const sws = [...band.querySelectorAll('.swatch')];
+    const open = sw => sws.forEach(s => { const on = s === sw; s.classList.toggle('is-open', on); s.setAttribute('aria-expanded', on); });
+    sws.forEach(sw => { sw.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(sw); }); sw.addEventListener('click', () => open(sw)); sw.addEventListener('focus', () => open(sw)); });
+  });
+  document.querySelectorAll('[data-typelist] .tl__row').forEach(btn => {
+    btn.addEventListener('click', () => { const f = btn.parentElement; const on = !f.classList.contains('is-open'); f.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', on); });
+  });
+
   // About statement: words fill with colour as you scroll
   const statement = document.querySelector('[data-words]');
   if (statement) {
