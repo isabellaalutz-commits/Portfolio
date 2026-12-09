@@ -87,7 +87,7 @@ def nav(theme):
     return f"""<header class="nav nav--{theme}">
   <a class="nav__brand" href="/">Isabella Lutz ®</a>
   <nav class="nav__links" aria-label="Main">
-    <a href="/#work">My Work</a>
+    <a href="/work">My Work</a>
     <a class="pill {pill}" href="/contact">Let’s Talk</a>
   </nav>
 </header>
@@ -258,63 +258,96 @@ def _contrast(a, b):
     return (la + 0.05) / (lb + 0.05)
 
 
-CA_COLORS = [  # name, hex, text colour on it, role (only where the case documents one)
-    ("Noche 900", "#040F2D", "#FFFFFF", ""), ("Noche 800", "#0B1A44", "#FFFFFF", ""), ("Noche 700", "#1B2A57", "#FFFFFF", ""),
-    ("Latón 500", "#877B59", "#FFFFFF", "Primary buttons and accents"), ("Latón 300", "#B8AC86", "#040F2D", ""),
-    ("Piedra 100", "#EEF0EE", "#040F2D", ""), ("Tinta 300", "#A9AFC2", "#040F2D", ""), ("Verde 600", "#2F6B4F", "#FFFFFF", ""),
-    ("Rojo 600", "#9B2C2C", "#FFFFFF", ""),
-]
+SYSTEM = {
+    "ferrum": dict(bg="#151515", tile="#222222", muted="#9A9A9A", accent="#66BB6A", dark="#011122", open=1,
+        colors=[("green/700", "#005043", "Logo, brand on light"), ("green/600", "#007F4D", "Primary button, active tab, selected option"),
+                ("green/500", "#389C5E", "KPI · active quotes"), ("green/300", "#66BB6A", "Confirmed status, active nav marker"),
+                ("navy/950", "#011122", "Site headlines"), ("ink/900", "#151515", "CRM sidebar, footer, dark buttons"),
+                ("gray/100", "#F6F6F6", "CRM canvas, fields"), ("sand/100", "#EDEBE8", "Warm surface"),
+                ("orange/400", "#FFA767", "Orders · pending"), ("blue/500", "#2A98FF", "Credit · delivered · focus")],
+        type_head=("/ Type (1 family · 18 styles)", "One grotesk for the store and the CRM.", "Neue Haas Grotesk Display Pro in 55 Roman, 65 Medium and 75 Bold. Each family opens on click and lists its styles, with the size and where each one is used."),
+        stack="'Neue Haas Grotesk Display Pro','Helvetica Neue',Helvetica,Inter,sans-serif",
+        families=[dict(name="Neue Haas Grotesk Display Pro", sample="Ferrum", big=True, role="Headlines, body, labels and numbers", meta="55 Roman, 65 Medium, 75 Bold · 10 to 90 px", open=True,
+                       text="Calculadora de láminas", styles=[("Display/Hero", 90, 400, "Site hero"), ("Heading/H1", 45, 400, "Page titles"), ("Heading/H2", 30, 400, "Section titles"),
+                       ("Title/Bold", 20, 700, "Card and product titles"), ("Body/M", 16, 400, "Body copy"), ("Label/M", 16, 500, "Buttons and tabs"), ("Display/KPI", 45, 700, "CRM figures"), ("Caption", 13, 400, "Captions and metadata")])],
+        note="The store and the CRM use Neue Haas Grotesk Display Pro; this page shows it where your device has it, and a close grotesk where it doesn’t."),
+    "interschool": dict(bg="#0E1B3D", tile="#18264D", muted="#A9AFC2", accent="#F15D25", dark="#0E1B3D", open=0,
+        colors=[("blue/500", "#20439B", "brand/primary · primary actions"), ("blue/700", "#162D69", "text/primary · primary hover"), ("blue/900", "#122450", "text/strong"),
+                ("blue/50", "#EAF0F4", "brand/primary-soft"), ("orange/500", "#F15D25", "brand/accent"), ("gray/100", "#F2F2F2", "bg/page"),
+                ("green/500", "#4AD991", "status/success"), ("red/500", "#FF7285", "status/error"), ("yellow/500", "#FFCA83", "status/warning"), ("violet/500", "#A4A1FB", "status/info")],
+        type_head=("/ Type (1 family · 11 styles)", "Inter, from display to caption.", "Eleven text styles in four weights cover the portals, the back office and the Android app. The family opens on click and lists its styles."),
+        stack="Inter,sans-serif",
+        families=[dict(name="Inter", sample="InterSchool", big=True, role="Every screen, web and Android", meta="Light, Regular, Medium, Semi Bold · 10 to 50 px", open=True, text="Colegiatura de diciembre",
+                       styles=[("Display", 50, 600, "Display"), ("Heading/H1", 28, 600, "Page titles"), ("Heading/H2", 24, 500, "Section titles"), ("Heading/H3", 20, 500, "Card titles"),
+                               ("Body/Large", 16, 300, "Lead text"), ("Body/Default", 14, 400, "Body copy"), ("Body/Small", 12, 400, "Secondary text"), ("Label/Default", 12, 500, "Labels and buttons"), ("Caption", 10, 500, "Captions")])],
+        note=""),
+    "casa-aurelia": dict(bg="#040F2D", tile="#0B1A44", muted="#A9AFC2", accent="#B8AC86", dark="#040F2D", open=3,
+        colors=[("Noche 900", "#040F2D", ""), ("Noche 800", "#0B1A44", ""), ("Noche 700", "#1B2A57", ""), ("Latón 500", "#877B59", "Primary buttons and accents"),
+                ("Latón 300", "#B8AC86", ""), ("Piedra 100", "#EEF0EE", ""), ("Tinta 300", "#A9AFC2", ""), ("Verde 600", "#2F6B4F", ""), ("Rojo 600", "#9B2C2C", "")],
+        type_head=("/ Type (2 families · 70 styles)", "A classic serif for names, a quiet sans for everything else.", "Each family opens on click and lists its styles, with the size and where it is used."),
+        stack="Avenir,'Avenir Next','Nunito Sans','Segoe UI',system-ui,sans-serif",
+        families=[dict(name="Sabon", sample_img=("sabon", 529), role="Names, titles and numbers", meta="Regular · 24 to 128 px", open=False, img_sizes=[("Regular", 128, 529), ("Regular", 24, 100)]),
+                  dict(name="Avenir", sample="Nuestros ejemplares", sample_css="font-size:14px;letter-spacing:2.8px;text-transform:uppercase", role="Body, labels, data and buttons", meta="Light, Roman, Medium, Heavy · 12 to 16 px", open=True,
+                       styles_css=[("Texto/Base · 15", "Body copy", "font-weight:400;font-size:15px;max-width:453px", "Casa Aurelia cría doberman, pastor alemán y malinois belga en el campo, en México. Pocas camadas al año, padres a la vista y cada animal con su nombre y su linaje."),
+                                   ("Texto/Light · 15", "Long reads", "font-weight:300;font-size:15px;letter-spacing:1px;max-width:333px", "Criamos en el campo, con los padres a la vista. Puedes visitarnos antes de decidir."),
+                                   ("Botón/Base · 16", "Buttons", "font-weight:500;font-size:16px", "Explorar ejemplares"),
+                                   ("Eyebrow/Sección · 14", "Section labels", "font-weight:500;font-size:14px;letter-spacing:2.8px;text-transform:uppercase", "Nuestras razas"),
+                                   ("Dato/Etiqueta · 16", "Data labels in profiles", "font-weight:300;font-size:16px;letter-spacing:.4px", "Tipo"),
+                                   ("Dato/Valor · 15", "Data values in profiles", "font-weight:800;font-size:15px;letter-spacing:1px", "Raza principal"),
+                                   ("Pestaña/Activa · 16", "Active tab", "font-weight:800;font-size:16px", "Perfil"),
+                                   ("Pie/Legal · 12", "Footer and legal", "font-weight:400;font-size:12px", "© 2026 Casa Aurelia. Todos los derechos reservados.")])],
+        note=""),
+    "idric": dict(bg="#00546B", tile="#0B6379", muted="#A9D3DC", accent="#33D676", dark="#343D41", open=0,
+        colors=[("Teal", "#009EB0", "Surfaces and large headings"), ("Deep Teal", "#00546B", "Small text and links (2026 refinement)"), ("Charcoal", "#343D41", ""),
+                ("Signal Green", "#33D676", "Every call to action"), ("Lime", "#69D633", ""), ("Sand", "#F9F9F8", "")],
+        type_head=("/ Type (1 family · 3 weights)", "SF Pro Display, on a 12-column grid.", "Three weights on the shipped site, set on a 12-column grid at 1366 px. The family opens on click and lists its styles."),
+        stack="'SF Pro Display',-apple-system,BlinkMacSystemFont,Inter,sans-serif",
+        families=[dict(name="SF Pro Display", sample="iDric", big=True, role="Every page of the site", meta="Regular, Medium, Bold · 18 to 80 px", open=True, text="Make IT simple",
+                       styles=[("Display", 80, 700, "Hero"), ("Heading", 50, 700, "Section titles"), ("Lead", 26, 400, "Lead text"), ("Body", 18, 400, "Body copy")])],
+        note="The live site uses SF Pro Display; this page shows it on Apple devices and a close sans elsewhere."),
+}
 
 
-def ca_color_band():
-    out = []
-    for i, (n, h, fg, role) in enumerate(CA_COLORS):
+def band_html(slug):
+    S = SYSTEM[slug]; out = []
+    for i, (n, h, role) in enumerate(S["colors"]):
+        fg = "#FFFFFF" if _contrast(h, "#FFFFFF") >= _contrast(h, S["dark"]) else S["dark"]
         r = _contrast(h, fg)
         grade = "AAA" if r >= 7 else "AA" if r >= 4.5 else "AA large" if r >= 3 else "Below AA"
-        on = "white" if fg == "#FFFFFF" else "Noche 900"
         meta = f"{h}&nbsp;&nbsp;·&nbsp;&nbsp;{role}" if role else h
-        out.append(f"""<button class="swatch{' is-open' if i == 3 else ''}" style="--sw:{h};--fg:{fg}" aria-expanded="{'true' if i == 3 else 'false'}">
+        op = i == S["open"]
+        out.append(f"""<button class="swatch{' is-open' if op else ''}" style="--sw:{h};--fg:{fg}" aria-expanded="{'true' if op else 'false'}">
   <span class="swatch__n">{i + 1:02d}</span><span class="swatch__hex">{h}</span>
-  <span class="swatch__info"><strong>{n}</strong><span>{meta}</span><em>{grade} · {r:.1f}:1 with {on} text</em></span>
+  <span class="swatch__info"><strong>{n}</strong><span>{meta}</span><em>{grade} · {r:.1f}:1 with {'white' if fg == '#FFFFFF' else 'dark'} text</em></span>
 </button>""")
-    return '<div class="case-sec ca-band" data-band>' + "".join(out) + "</div>"
+    return f'<div class="case-sec ca-band" data-band style="background:{S["bg"]}">' + "".join(out) + "</div>"
 
 
-CA_TYPE = [  # label, role, css, sample text (Avenir on the live site)
-    ("Texto/Base · 15", "Body copy", "font-weight:400;font-size:15px;max-width:453px", "Casa Aurelia cría doberman, pastor alemán y malinois belga en el campo, en México. Pocas camadas al año, padres a la vista y cada animal con su nombre y su linaje."),
-    ("Texto/Light · 15", "Long reads", "font-weight:300;font-size:15px;letter-spacing:1px;max-width:333px", "Criamos en el campo, con los padres a la vista. Puedes visitarnos antes de decidir."),
-    ("Botón/Base · 16", "Buttons", "font-weight:500;font-size:16px", "Explorar ejemplares"),
-    ("Eyebrow/Sección · 14", "Section labels", "font-weight:500;font-size:14px;letter-spacing:2.8px;text-transform:uppercase", "Nuestras razas"),
-    ("Dato/Etiqueta · 16", "Data labels in profiles", "font-weight:300;font-size:16px;letter-spacing:.4px", "Tipo"),
-    ("Dato/Valor · 15", "Data values in profiles", "font-weight:800;font-size:15px;letter-spacing:1px", "Raza principal"),
-    ("Pestaña/Activa · 16", "Active tab", "font-weight:800;font-size:16px", "Perfil"),
-    ("Pie/Legal · 12", "Footer and legal", "font-weight:400;font-size:12px", "© 2026 Casa Aurelia. Todos los derechos reservados."),
-]
-CA_SIZES = {"base": 465, "light": 345, "btn": 157, "eyebrow": 169, "label": 56, "value": 123, "tab": 51, "legal": 298, "sabon": 529, "avenir": 226}
-
-
-def ca_type():
-    t = "/assets/cases/casa-aurelia/type/"
-    img = lambda k: f'<img src="{t}{k}.webp" alt="" style="width:{CA_SIZES[k]}px" loading="lazy">'
-    styles = "".join(f'<li><span class="tl__dash"></span><span class="tl__name">{lab}</span><span class="tl__sample"><span class="avenir" style="{css}">{txt}</span></span><span class="tl__role">{role}</span></li>' for lab, role, css, txt in CA_TYPE)
-    sabon_sizes = "".join(f'<li><span class="tl__dash"></span><span class="tl__name">Sabon · Regular · {px}</span><span class="tl__sample"><img src="{t}sabon.webp" alt="" style="width:{w}px" loading="lazy"></span><span class="tl__role">{role}</span></li>'
-                          for px, w, role in [(128, 529, ""), (24, 100, "")])
-    return f"""<div class="case-sec ca-type">
-  <img class="ca-type__head" src="{t}head-sm.webp" srcset="{t}head-sm.webp 1440w, {t}head.webp 2880w" sizes="100vw" width="1440" height="326" alt="Type: a classic serif for names, a quiet sans for everything else." loading="lazy">
+def type_html(slug):
+    S = SYSTEM[slug]; t = f"/assets/cases/{slug}/type/"; e, title, para = S["type_head"]; fams = []
+    for fi, f in enumerate(S["families"]):
+        if "sample_img" in f:
+            k, w = f["sample_img"]; sample = f'<img src="{t}{k}.webp" alt="" style="width:{w}px" loading="lazy">'
+            rows = "".join(f'<li><span class="tl__dash"></span><span class="tl__name">{f["name"]} · {wt} · {px}</span><span class="tl__sample"><img src="{t}{k}.webp" alt="" style="width:{iw}px" loading="lazy"></span><span class="tl__role"></span></li>' for wt, px, iw in f["img_sizes"])
+        else:
+            big = f.get("big"); css = f.get("sample_css", "font-size:64px;letter-spacing:-0.02em;line-height:1" if big else "font-size:15px")
+            sample = f'<span class="tl__font" style="font-family:{S["stack"]};{css}">{f["sample"]}</span>'
+            if "styles_css" in f:
+                rows = "".join(f'<li><span class="tl__dash"></span><span class="tl__name">{lab}</span><span class="tl__sample"><span class="tl__font" style="font-family:{S["stack"]};{c2}">{txt}</span></span><span class="tl__role">{role}</span></li>' for lab, role, c2, txt in f["styles_css"])
+            else:
+                rows = "".join(f'<li><span class="tl__dash"></span><span class="tl__name">{st} · {px}</span><span class="tl__sample"><span class="tl__font" style="font-family:{S["stack"]};font-weight:{wt};font-size:{min(px, 56)}px;letter-spacing:{"-0.02em" if px > 30 else "0"};line-height:1.15">{f["text"]}</span></span><span class="tl__role">{role}</span></li>' for st, px, wt, role in f["styles"])
+        op = f.get("open")
+        fams.append(f"""<div class="tl__fam{' is-open' if op else ''}">
+      <button class="tl__row" aria-expanded="{'true' if op else 'false'}"><span class="tl__n">{fi + 1:02d}</span><span class="tl__sample">{sample}<b>{f['name']}</b></span><span class="tl__meta">{f['role']}<small>{f['meta']} <i>▾</i></small></span></button>
+      <ul class="tl__styles">{rows}</ul>
+    </div>""")
+    note = f'<p class="sys-note">{S["note"]}</p>' if S["note"] else ""
+    return f"""<div class="case-sec ca-type" style="background:{S['bg']};--accent:{S['accent']};--muted:{S['muted']}">
+  <div class="sys-head"><span>{e}</span><div><h2>{title}</h2><p>{para}</p></div></div>
   <div class="tl" data-typelist>
-    <div class="tl__fam">
-      <button class="tl__row" aria-expanded="false"><span class="tl__n">01</span><span class="tl__sample">{img('sabon')}<b>Sabon</b></span><span class="tl__meta">Names, titles and numbers<small>Regular · 24 to 128 px <i>▾</i></small></span></button>
-      <ul class="tl__styles">{sabon_sizes}</ul>
-    </div>
-    <div class="tl__fam is-open">
-      <button class="tl__row" aria-expanded="true"><span class="tl__n">02</span><span class="tl__sample"><span class="avenir" style="font-size:14px;letter-spacing:2.8px;text-transform:uppercase">Nuestros ejemplares</span><b>Avenir</b></span><span class="tl__meta">Body, labels, data and buttons<small>Light, Roman, Medium, Heavy · 12 to 16 px <i>▾</i></small></span></button>
-      <ul class="tl__styles">{styles}</ul>
-    </div>
-  </div>
+    {''.join(fams)}
+  </div>{note}
 </div>"""
-
-
-CUSTOM_SECTIONS = {"casa-aurelia": {12: ca_color_band, 13: ca_type}}
 
 
 def case_page(c, nxt):
@@ -322,10 +355,9 @@ def case_page(c, nxt):
     hero = secs[0]
     figs = []
     for i, sec in enumerate(secs):
-        custom = CUSTOM_SECTIONS.get(c["slug"], {}).get(i)
-        if custom:
-            figs.append(custom()); continue
-        n = f"{i:02d}"
+        if "html" in sec:
+            figs.append(band_html(c["slug"]) if sec["html"] == "band" else type_html(c["slug"])); continue
+        n = sec["file"]
         src = f"/assets/cases/{c['slug']}/{n}"
         eager = 'fetchpriority="high"' if i == 0 else 'loading="lazy" decoding="async"'
         img = (f'<img src="{src}-sm.webp" srcset="{src}-sm.webp 1440w, {src}.webp 2880w" sizes="100vw" '
@@ -346,6 +378,19 @@ def case_page(c, nxt):
 """ + footer(compact=True)
 
 
+def work_page():
+    return head("My Work — Isabella Lutz", "Case studies by Isabella Lutz: product design, design systems and web across B2B SaaS, e-commerce and data products.") + nav("light") + f"""<main class="workpage">
+  <h1 class="workpage__title"><span class="line-mask"><span>My <em>Work</em></span></span></h1>
+  <div class="workpage__intro">
+    <span class="eyebrow eyebrow--dot">Case studies</span>
+    <p data-reveal>Four products, start to finish: the problem, the decisions that shaped them and what shipped.</p>
+  </div>
+  <section class="cases cases--page" id="work">
+{''.join(case_row(c, i) for i, c in enumerate(CASES))}  </section>
+</main>
+""" + footer()
+
+
 def write(path, html):
     p = ROOT / path; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(html, encoding="utf-8"); print("wrote", path)
 
@@ -353,5 +398,6 @@ def write(path, html):
 if __name__ == "__main__":
     write("index.html", home())
     write("contact/index.html", contact())
+    write("work/index.html", work_page())
     for i, c in enumerate(CASES):
         write(f"work/{c['slug']}/index.html", case_page(c, CASES[(i + 1) % len(CASES)]))

@@ -3,383 +3,410 @@
 {
 "name": "01 · Hero",
 "w": 1440,
-"h": 1581
+"h": 1581,
+"file": "00"
 },
 {
 "name": "02 · Overview",
 "w": 1440,
-"h": 720
+"h": 720,
+"file": "01"
 },
 {
 "name": "Visual · Studio Display — Calculator",
 "w": 1440,
-"h": 909
+"h": 909,
+"file": "02"
 },
 {
 "name": "03 · One buyer, two products",
 "w": 1440,
-"h": 316
+"h": 316,
+"file": "03"
 },
 {
 "name": "User journey · Ferrum",
 "w": 1440,
-"h": 970
-},
-{
-"name": "Part 1",
-"w": 1440,
-"h": 590
+"h": 970,
+"file": "04"
 },
 {
 "name": "User flow · Ferrum site",
 "w": 1440,
-"h": 1100
+"h": 1100,
+"file": "05"
 },
 {
-"name": "The store · full pages",
+"name": "Key decisions",
 "w": 1440,
-"h": 2076
-},
-{
-"name": "Decision 01",
-"w": 1440,
-"h": 3206
+"h": 590,
+"file": "06"
 },
 {
 "name": "Decision 02",
 "w": 1440,
-"h": 1995
-},
-{
-"name": "Decision 03",
-"w": 1440,
-"h": 2320
+"h": 1995,
+"file": "07"
 },
 {
 "name": "Decision 04",
 "w": 1440,
-"h": 1239
-},
-{
-"name": "Visual · iPhone 18 Pro — Calculator",
-"w": 1440,
-"h": 900
-},
-{
-"name": "Part 2",
-"w": 1440,
-"h": 590
-},
-{
-"name": "User flow · Ferrum CRM",
-"w": 1440,
-"h": 1100
+"h": 1240,
+"file": "08"
 },
 {
 "name": "Decision 05",
 "w": 1440,
-"h": 2073
-},
-{
-"name": "Decision 06",
-"w": 1440,
-"h": 2139
-},
-{
-"name": "Decision 07",
-"w": 1440,
-"h": 1360
+"h": 2073,
+"file": "09"
 },
 {
 "name": "Visual · iPhone 13 — CRM menu",
 "w": 1440,
-"h": 900
+"h": 900,
+"file": "10"
 },
 {
-"name": "System · intro",
+"name": "System · Color",
 "w": 1440,
-"h": 424
+"h": 312,
+"file": "11"
 },
 {
-"name": "DS · Color",
-"w": 1440,
-"h": 1448
+"html": "band"
 },
 {
-"name": "DS · Components · Site",
-"w": 1440,
-"h": 1717
+"html": "type"
 },
 {
-"name": "DS · Components · CRM",
+"name": "System · Components",
 "w": 1440,
-"h": 2634
+"h": 1636,
+"file": "12"
 },
 {
 "name": "Outcome & reflection",
 "w": 1440,
-"h": 940
+"h": 940,
+"file": "13"
 }
 ],
 "interschool": [
 {
 "name": "01 · Hero",
 "w": 1440,
-"h": 1587
+"h": 1587,
+"file": "00"
 },
 {
 "name": "02 · Overview",
 "w": 1440,
-"h": 800
+"h": 800,
+"file": "01"
 },
 {
 "name": "03 · Before & after",
 "w": 1440,
-"h": 1435
+"h": 1435,
+"file": "02"
 },
 {
 "name": "03 Role map",
 "w": 1440,
-"h": 885
+"h": 885,
+"file": "03"
 },
 {
 "name": "User flows · InterSchool",
 "w": 1440,
-"h": 1160
+"h": 1160,
+"file": "04"
 },
 {
 "name": "Visual · iPhone 17 Pro — Pagos",
 "w": 1440,
-"h": 1080
+"h": 1080,
+"file": "05"
 },
 {
 "name": "04 Scope",
 "w": 1440,
-"h": 938
+"h": 938,
+"file": "06"
 },
 {
 "name": "05 Information architecture",
 "w": 1440,
-"h": 1050
+"h": 1050,
+"file": "07"
 },
 {
 "name": "05 · Key decisions",
 "w": 1440,
-"h": 474
+"h": 474,
+"file": "08"
 },
 {
 "name": "Decision 01",
 "w": 1440,
-"h": 1270
+"h": 1270,
+"file": "09"
 },
 {
 "name": "Decision 02",
 "w": 1440,
-"h": 1783
+"h": 1783,
+"file": "10"
 },
 {
 "name": "Decision 03",
 "w": 1440,
-"h": 2070
+"h": 2070,
+"file": "11"
 },
 {
 "name": "System · intro",
 "w": 1440,
-"h": 424
+"h": 424,
+"file": "12"
 },
 {
-"name": "04 Inside",
+"name": "System · Color",
 "w": 1440,
-"h": 1054
+"h": 286,
+"file": "13"
+},
+{
+"html": "band"
+},
+{
+"html": "type"
+},
+{
+"name": "System · Components",
+"w": 1440,
+"h": 1108,
+"file": "14"
 },
 {
 "name": "07 Accessibility",
 "w": 1440,
-"h": 751
-},
-{
-"name": "11 Simple components",
-"w": 1440,
-"h": 1126
+"h": 751,
+"file": "15"
 },
 {
 "name": "Outcome & reflection",
 "w": 1440,
-"h": 1616
+"h": 1616,
+"file": "16"
 }
 ],
 "casa-aurelia": [
 {
 "name": "01 · Hero",
 "w": 1440,
-"h": 1315
+"h": 1315,
+"file": "00"
 },
 {
 "name": "02 · Overview",
 "w": 1440,
-"h": 720
+"h": 720,
+"file": "01"
 },
 {
 "name": "Visual · Home overview",
 "w": 1440,
-"h": 837
+"h": 837,
+"file": "02"
 },
 {
 "name": "03 · Who it’s for",
 "w": 1440,
-"h": 1028
+"h": 1028,
+"file": "03"
 },
 {
 "name": "Visual · iPhone pair",
 "w": 1440,
-"h": 900
+"h": 900,
+"file": "04"
 },
 {
 "name": "04 · How it works",
 "w": 1440,
-"h": 2878
+"h": 2878,
+"file": "05"
 },
 {
 "name": "05 · Key decisions",
 "w": 1440,
-"h": 386
+"h": 386,
+"file": "06"
 },
 {
 "name": "05.01 · Decision",
 "w": 1440,
-"h": 1896
+"h": 1896,
+"file": "07"
 },
 {
 "name": "05.02 · Decision",
 "w": 1440,
-"h": 1909
+"h": 1909,
+"file": "08"
 },
 {
 "name": "05.03 · Decision",
 "w": 1440,
-"h": 1861
+"h": 1861,
+"file": "09"
 },
 {
 "name": "Visual · Hand iPhone",
 "w": 1440,
-"h": 930
+"h": 930,
+"file": "10"
 },
 {
-"name": "09a · Color",
+"name": "System · Color",
 "w": 1440,
-"h": 286
+"h": 286,
+"file": "11"
 },
 {
-"name": "09a · Color band",
-"w": 1440,
-"h": 380
+"html": "band"
 },
 {
-"name": "09b · Type",
-"w": 1440,
-"h": 1134
+"html": "type"
 },
 {
-"name": "09c · Components",
+"name": "System · Components",
 "w": 1440,
-"h": 1072
+"h": 1034,
+"file": "12"
 },
 {
 "name": "07 · More templates",
 "w": 1440,
-"h": 684
+"h": 684,
+"file": "13"
 },
 {
 "name": "08 · Outcome & reflection",
 "w": 1440,
-"h": 1308
+"h": 1308,
+"file": "14"
 }
 ],
 "idric": [
 {
 "name": "01 · Hero",
 "w": 1440,
-"h": 1551
+"h": 1551,
+"file": "00"
 },
 {
 "name": "02 · Overview",
 "w": 1440,
-"h": 780
+"h": 780,
+"file": "01"
 },
 {
 "name": "03 Problem",
 "w": 1440,
-"h": 975
+"h": 975,
+"file": "02"
 },
 {
 "name": "Visual · iPhone — Home mobile",
 "w": 1440,
-"h": 900
+"h": 900,
+"file": "03"
 },
 {
 "name": "04 · How it works",
 "w": 1440,
-"h": 424
+"h": 424,
+"file": "04"
 },
 {
 "name": "04 Information architecture",
 "w": 1440,
-"h": 1110
+"h": 1110,
+"file": "05"
 },
 {
 "name": "05 User flows",
 "w": 1440,
-"h": 975
+"h": 975,
+"file": "06"
 },
 {
 "name": "06 Structure",
 "w": 1440,
-"h": 1050
+"h": 1050,
+"file": "07"
 },
 {
 "name": "05 · Key decisions",
 "w": 1440,
-"h": 444
+"h": 444,
+"file": "08"
 },
 {
 "name": "Decision 01",
 "w": 1440,
-"h": 2083
+"h": 2083,
+"file": "09"
 },
 {
 "name": "Decision 02",
 "w": 1440,
-"h": 1397
+"h": 1397,
+"file": "10"
 },
 {
 "name": "Decision 03",
 "w": 1440,
-"h": 1677
+"h": 1110,
+"file": "11"
 },
 {
 "name": "Visual · Hand iPhone — ManageEngine",
 "w": 1440,
-"h": 900
+"h": 900,
+"file": "12"
 },
 {
 "name": "System · intro",
 "w": 1440,
-"h": 336
+"h": 336,
+"file": "13"
 },
 {
-"name": "11 Typography & colors",
+"name": "System · Color",
 "w": 1440,
-"h": 1050
+"h": 286,
+"file": "14"
 },
 {
-"name": "07 · Same components, every page",
+"html": "band"
+},
+{
+"html": "type"
+},
+{
+"name": "System · Components",
 "w": 1440,
-"h": 1181
+"h": 1544,
+"file": "15"
 },
 {
 "name": "Outcome & reflection",
 "w": 1440,
-"h": 872
+"h": 872,
+"file": "16"
 }
 ]
 }
