@@ -8,6 +8,8 @@ ROOT = Path(__file__).parent
 EMAIL = "isabellaalutz@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/isabellalutz"
 BEHANCE = "https://www.behance.net/isabellaalutz"
+WEB3FORMS_KEY = "3e55f474-859c-4a4e-9829-1b45abbe6fc7"   # access key from web3forms.com (sent to Isabella's inbox); empty = falls back to mailto
+CALENDLY_URL = ""    # e.g. https://calendly.com/<user>/30min; empty = button hidden
 
 CASES = [
     dict(slug="ferrum", name="Ferrum", lines=[("Ferrum", 4, 3)], single=True, c="#1f504d", fg="#fbfbfb", side="right",
@@ -220,8 +222,10 @@ def contact():
         <li><a class="u-link" href="{LINKEDIN}" target="_blank" rel="noopener">LINKEDIN&nbsp;&nbsp;↗</a></li>
         <li><a class="u-link" href="{BEHANCE}" target="_blank" rel="noopener">BEHANCE&nbsp;&nbsp;↗</a></li>
       </ul>
+      {f'<a class="book-call" href="{CALENDLY_URL}" target="_blank" rel="noopener"><span class="pill pill--dark">Book a 30-min call</span><span class="round" aria-hidden="true">↗</span></a>' if CALENDLY_URL else ''}
     </aside>
-    <form class="form" data-mailto-form data-to="{EMAIL}" data-reveal>
+    <form class="form" data-mailto-form data-to="{EMAIL}" data-key="{WEB3FORMS_KEY}" data-reveal>
+      <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="field"><label for="f-name">Your Name*</label><input id="f-name" name="name" placeholder="Jane Smith" autocomplete="name" required></div>
       <div class="field"><label for="f-email">Email*</label><input id="f-email" name="email" type="email" placeholder="jane@company.com" autocomplete="email" required></div>
       <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="What’s on your mind…"></textarea></div>

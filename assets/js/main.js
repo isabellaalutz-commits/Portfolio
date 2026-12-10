@@ -126,13 +126,25 @@
 (() => {
   const form = document.querySelector('[data-mailto-form]');
   if (!form) return;
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    const d = new FormData(form); const note = form.querySelector('.form__note');
+    const d = new FormData(form); const note = form.querySelector('.form__note'); const btn = form.querySelector('button[type=submit]');
     if (!d.get('name') || !d.get('email')) { note.textContent = 'Please add your name and email.'; return; }
-    const subject = encodeURIComponent('Portfolio — message from ' + d.get('name'));
-    const body = encodeURIComponent(`${d.get('message') || ''}\n\n— ${d.get('name')} (${d.get('email')})`);
-    location.href = `mailto:${form.dataset.to}?subject=${subject}&body=${body}`;
-    note.textContent = 'Opening your email app…';
+    if (d.get('botcheck')) return;
+    const subject = 'Portfolio — message from ' + d.get('name');
+    if (!form.dataset.key) {
+      const body = encodeURIComponent(`${d.get('message') || ''}\n\n— ${d.get('name')} (${d.get('email')})`);
+      location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${body}`; return;
+    }
+    btn.disabled = true; note.textContent = 'Sending…';
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ access_key: form.dataset.key, subject, from_name: 'Portfolio', name: d.get('name'), email: d.get('email'), replyto: d.get('email'), message: d.get('message') || '' }) });
+      const j = await r.json();
+      if (!j.success) throw new Error(j.message);
+      form.reset(); form.classList.add('is-sent'); note.textContent = 'Thanks — your message is on its way. I’ll get back to you soon.';
+    } catch (err) {
+      note.innerHTML = `Something went wrong. You can write to me directly at <a class="u-link" href="mailto:${form.dataset.to}">${form.dataset.to}</a>.`;
+    } finally { btn.disabled = false; }
   });
 })();

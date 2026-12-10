@@ -204,6 +204,11 @@ em, i { font-style: italic; }
 .form__send .pill { padding: 10px 18px; }
 .form__send .round { width: 34px; height: 34px; border-radius: 50%; background: var(--dark); color: #fff; display: grid; place-items: center; font-size: 14px; transition: transform .3s var(--ease); }
 .form__send:hover .round { transform: rotate(45deg); }
+.book-call { display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; }
+.book-call .pill { padding: 10px 18px; }
+.book-call .round { width: 34px; height: 34px; border-radius: 50%; background: var(--dark); color: #fff; display: grid; place-items: center; font-size: 14px; transition: transform .3s var(--ease); }
+.book-call:hover .round { transform: rotate(45deg); }
+.form__send:disabled { opacity: .5; }
 .form__note { font-size: 13px; color: var(--muted); min-height: 1em; }
 
 /* ===== My Work page ===== */
