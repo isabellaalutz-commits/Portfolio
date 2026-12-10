@@ -9,7 +9,7 @@ EMAIL = "isabellaalutz@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/isabellalutz"
 BEHANCE = "https://www.behance.net/isabellaalutz"
 WEB3FORMS_KEY = "3e55f474-859c-4a4e-9829-1b45abbe6fc7"   # access key from web3forms.com (sent to Isabella's inbox); empty = falls back to mailto
-CALENDLY_URL = ""    # e.g. https://calendly.com/<user>/30min; empty = button hidden
+CALENDLY_URL = "https://calendly.com/isabellaalutz/30min"    # e.g. https://calendly.com/<user>/30min; empty = button hidden
 
 CASES = [
     dict(slug="ferrum", name="Ferrum", lines=[("Ferrum", 4, 3)], single=True, c="#1f504d", fg="#fbfbfb", side="right",
@@ -107,7 +107,7 @@ def footer(compact=False):
     return f"""<footer class="footer{' footer--compact' if compact else ''}" id="contact">{big}
   <div class="footer__links">
     <div><small>Get in touch:</small><a class="footer__email" href="mailto:{EMAIL}">{EMAIL}</a></div>
-    <div><small>You can find me here:</small><div class="footer__social"><a class="u-link" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a class="u-link" href="{BEHANCE}" target="_blank" rel="noopener">Behance</a></div></div>
+    <div><small>You can find me here:</small><div class="footer__social"><a class="u-link" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a class="u-link" href="{BEHANCE}" target="_blank" rel="noopener">Behance</a><a class="u-link" href="{CALENDLY_URL}" target="_blank" rel="noopener">Book a call</a></div></div>
   </div>
   <hr class="divider divider--dark">
   <div class="footer__meta"><span>©2026 | Isabella Lutz</span><span data-clock="Time: ">Time: 09:41 AM  ART</span></div>
