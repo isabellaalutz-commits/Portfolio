@@ -90,6 +90,7 @@ def nav(theme):
   <a class="nav__brand" href="/">Isabella Lutz ®</a>
   <nav class="nav__links" aria-label="Main">
     <a href="/work">My Work</a>
+    <a class="pill pill--ghost nav__book" href="{CALENDLY_URL}" target="_blank" rel="noopener">Book a 30-min call&nbsp;↗</a>
     <a class="pill {pill}" href="/contact">Let’s Talk</a>
   </nav>
 </header>

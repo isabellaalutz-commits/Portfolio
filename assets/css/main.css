@@ -46,6 +46,9 @@ em, i { font-style: italic; }
 .pill--light { background: #fff; color: var(--ink); }
 .pill--dark { background: var(--dark); color: #fff; }
 .pill:hover { transform: translateY(-2px); }
+.pill--ghost { border: 1px solid currentColor; padding: 6px 15px; }
+.nav__links { gap: 20px; }
+.nav__links > a:first-child { margin-right: 8px; }
 .nav--dark { color: #fff; }
 .nav--light { color: var(--ink); }
 .nav.is-hidden { transform: translateY(-100%); }
@@ -322,6 +325,7 @@ html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
 @media (max-width: 900px) {
   :root { --gutter: 16px; }
   .nav__links a:not(.pill), .nav__clock { display: none; }
+  .nav__links { gap: 8px; }
   .hero { padding-top: 110px; }
   .hero__row { grid-template-columns: 1fr; gap: 40px; }
   .hero__notes { grid-template-columns: 1fr; justify-self: start; }
@@ -385,6 +389,7 @@ html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
   .case-card[data-side] .case-card__sub, .case-card__sub { position: static; max-width: none; }
   .case-card[data-side] .case-card__tags, .case-card__tags { position: static; }
 }
+@media (max-width: 420px) { .nav__book { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   [data-reveal], .line-mask > span, .tag { opacity: 1 !important; transform: none !important; }
