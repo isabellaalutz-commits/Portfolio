@@ -2,6 +2,7 @@
 """Tiny static-site builder: assembles pages from shared partials.
 Run `python3 build.py` after editing; it writes index.html, contact/index.html and work/*/index.html."""
 import json
+import mobile
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -10,6 +11,7 @@ LINKEDIN = "https://www.linkedin.com/in/isabellalutz"
 BEHANCE = "https://www.behance.net/isabellaalutz"
 WEB3FORMS_KEY = "3e55f474-859c-4a4e-9829-1b45abbe6fc7"   # access key from web3forms.com (sent to Isabella's inbox); empty = falls back to mailto
 CALENDLY_URL = "https://calendly.com/isabellaalutz/30min"    # e.g. https://calendly.com/<user>/30min; empty = button hidden
+RESUME_URL = ""   # e.g. /isabella-lutz-resume.pdf — empty = resume buttons hidden
 
 CASES = [
     dict(slug="ferrum", name="Ferrum", lines=[("Ferrum", 4, 3)], single=True, c="#1f504d", fg="#fbfbfb", side="right",
@@ -47,7 +49,26 @@ SKILLS = ["Product Design", "Interaction Design", "Information Architecture", "D
           "Analytics &amp; A/B Testing (GA4)", "WordPress Implementation", "Design-to-Code with AI"]
 
 STATS = [("8+", "Years in UX and product design"), ("17", "People led across design, ads and SEO"),
-         ("8", "Products designed for a Business Intelligence unit"), ("15+", "Accounts that bought the diagnostic I designed, in a few months")]
+         ("8", "Products designed for a Business Intelligence unit"), ("15+", "Accounts that bought the diagnostic I designed")]
+
+
+NOTES = [  # shorter case notes (pages to come)
+    ("DIP", "A 90-page diagnostic designed to end in one score. Sold to 15+ accounts.", "Service design · Agency product"),
+    ("Escudo", "Brand and website for an armored car rental, from scratch.", "Brand · Web"),
+    ("Grupo Anderson’s", "Four restaurant brands, one direct line to the client’s marketing team.", "Web · 4 brands"),
+    ("Norte Digital", "A marketing agency brand built from scratch: logo, site and case studies.", "Brand · Web"),
+]
+
+ROLES = [  # years, role, company, one line (from the CV)
+    ("2025 — 2026", "Design &amp; Implementation", "Vértice Group · Mexico, remote", "At least ten sites designed and built in eight months — among them Ferrum’s store and CRM and Casa Aurelia — with AI from design to code."),
+    ("2025 — now", "Founder, Web Design &amp; Development", "IL Web Studio · independent", "End-to-end product and web work for clients: research, Figma prototypes, build and follow-up."),
+    ("2024 — 2025", "UX/UI &amp; SEO Lead", "Octopus SEO Agency", "Led the iDric rescue redesign: 70 products navigable by problem and a three-step form that qualifies leads."),
+    ("2022 — 2024", "Deputy Manager, Quality Assurance", "Octopus · Business Intelligence", "Designed the unit’s 8 products, including a diagnostic sold to 15+ accounts. Built the QA area from zero."),
+    ("2021 — 2022", "Deputy Manager, Operations", "Octopus SEO Agency", "Led 17 people across design, ads and SEO, delivering daily against client deadlines."),
+    ("2021", "Design &amp; Implementation Lead", "Octopus SEO Agency", "Led a team of 7 UX and UI developers and trained the design and dev teams."),
+    ("2019 — 2021", "Web Designer", "Octopus SEO Agency", "Redesigned InterSchool end to end: 7 modules, 4 role portals and a native Android app."),
+    ("2017 — 2019", "Co-founder", "Sinequix · Tandil", "Design and branding studio."),
+]
 
 
 def words(text):
@@ -90,6 +111,7 @@ def nav(theme):
   <a class="nav__brand" href="/">Isabella Lutz ®</a>
   <nav class="nav__links" aria-label="Main">
     <a href="/work">My Work</a>
+    {f'<a class="nav__resume" href="{RESUME_URL}" download>Resume&nbsp;↓</a>' if RESUME_URL else ''}
     <a class="pill pill--ghost nav__book" href="{CALENDLY_URL}" target="_blank" rel="noopener">Book a 30-min call&nbsp;↗</a>
     <a class="pill {pill}" href="/contact">Let’s Talk</a>
   </nav>
@@ -145,24 +167,47 @@ def home():
 """ for i, (t, d, c) in enumerate(STEPS))
     skills = "".join(f'<li><span>/{i + 1:02d}</span>{s}<i aria-hidden="true"></i></li>' for i, s in enumerate(SKILLS))
     stats = "".join(f'<div class="stat" data-reveal style="--d:{i * .1:.1f}s"><strong>{a}</strong><span>{b}</span></div>' for i, (a, b) in enumerate(STATS))
+    notes = "".join(f"""    <li class="note" data-reveal style="--d:{i * .06:.2f}s"><span class="note__n">/0{i + 5}</span><h3>{t}</h3><p>{d}</p><span class="note__meta">{m}</span></li>
+""" for i, (t, d, m) in enumerate(NOTES))
+    roles = "".join(f"""    <li class="role" data-reveal><div class="role__when"><span>W/{i + 1:03d}</span>{y}</div><div class="role__what"><h3>{r}</h3><span>{c}</span></div><p>{d}</p></li>
+""" for i, (y, r, c, d) in enumerate(ROLES))
+    resume_btn = f'<a class="pill pill--light hero__btn" href="{RESUME_URL}" download>Download resume&nbsp;↓</a>' if RESUME_URL else ""
+    resume_full = f'<a class="pill pill--dark roles__cta" href="{RESUME_URL}" download>Download full resume&nbsp;↓</a>' if RESUME_URL else f'<a class="pill pill--dark roles__cta" href="{LINKEDIN}" target="_blank" rel="noopener">Full profile on LinkedIn&nbsp;↗</a>'
     return head("Isabella Lutz — Product Designer & Design Lead", "Designing products that work — and leading the teams that ship them. Product design, design systems and team leadership across B2B SaaS, e-commerce and data products.") + nav("dark") + f"""<main>
 <section class="hero">
-  <h1 class="display hero__title"><span class="line-mask"><span>Designing products</span></span><span class="line-mask" style="--d:.08s"><span><em>that work</em> — and</span></span><span class="line-mask" style="--d:.16s"><span><em>leading</em> the teams</span></span><span class="line-mask" style="--d:.24s"><span>that ship them.</span></span></h1>
-  <div class="hero__row">
+  <div class="hero__top">
+    <h1 class="display hero__title"><span class="line-mask"><span>Designing products</span></span><span class="line-mask" style="--d:.08s"><span><em>that work</em> — and</span></span><span class="line-mask" style="--d:.16s"><span><em>leading</em> the teams</span></span><span class="line-mask" style="--d:.24s"><span>that ship them.</span></span></h1>
     <a class="cta-circle hero__cta" href="/contact" data-magnetic>Let’s Talk&nbsp;&nbsp;↗</a>
-    <div class="hero__notes">
-      <p class="bracket" data-reveal>I don’t stop at the screen. I’ve run the team, the QA and the client call.</p>
-      <p class="bracket" data-reveal style="--d:.1s">Eight years across B2B SaaS, e-commerce and data products — designing, leading and shipping.</p>
-    </div>
   </div>
+  <p class="hero__role" data-reveal>Product Designer &amp; Design Lead <i>·</i> 8 years <i>·</i> B2B SaaS, e-commerce and data products <i>·</i> Open to remote roles</p>
+  <div class="hero__btns" data-reveal style="--d:.08s">{resume_btn}<a class="pill pill--outline hero__btn" href="#work">See case studies&nbsp;→</a></div>
+  <div class="hero__stats">{stats}</div>
   <div class="hero__bottom">
     <hr class="divider divider--dark">
     <div class="hero__bar">
       <div class="hero__brandline"><span class="dots" aria-hidden="true"></span><span>Design that ships.<br>Teams that deliver.</span></div>
       <span>Based in:<br>Tandil, Argentina · GMT-3</span>
-      <a href="#about">Scroll down&nbsp;&nbsp;↓</a>
     </div>
   </div>
+</section>
+
+<section class="cases" id="work">
+  <div class="cases__head"><span class="eyebrow eyebrow--dot">My work</span><h2 data-reveal>Case Studies</h2></div>
+{''.join(case_row(c, i) for i, c in enumerate(CASES))}
+  <div class="notes">
+    <div class="notes__head"><span class="eyebrow">More work</span><h2 data-reveal>Shorter case notes</h2></div>
+    <ul class="notes__list">
+{notes}    </ul>
+    <a class="u-link notes__more" href="/work">See more work&nbsp;→</a>
+  </div>
+</section>
+
+<section class="roles" id="experience">
+  <span class="eyebrow">Experience</span>
+  <h2 data-reveal>Eight years. One thread:<br><em>making things work.</em></h2>
+  <ol class="roles__list">
+{roles}  </ol>
+  {resume_full}
 </section>
 
 <section class="about" id="about">
@@ -183,10 +228,6 @@ def home():
   <div class="panel" data-panel><div class="panel__grid"></div>{tags}</div>
 </section>
 
-<section class="cases" id="work">
-  <div class="cases__head"><span class="eyebrow eyebrow--dot">My work</span><h2 data-reveal>Case Studies</h2></div>
-{''.join(case_row(c, i) for i, c in enumerate(CASES))}</section>
-
 <section class="process" aria-label="How I approach design">
   <h2 class="process__heading">How I<br>Approach<br>Design.</h2>
   <div class="process__cards">
@@ -201,12 +242,6 @@ def home():
   <div class="skills__body">
     <ul class="skills__list">{skills}</ul>
   </div>
-</section>
-
-<section class="experience">
-  <span class="eyebrow">Experience</span>
-  <h2 data-reveal>Eight years. <em>Seven</em> roles.<br>One thread: making things work.</h2>
-  <div class="stats">{stats}</div>
 </section>
 </main>
 """ + footer()
@@ -367,11 +402,15 @@ def case_page(c, nxt):
         eager = 'fetchpriority="high"' if i == 0 else 'loading="lazy" decoding="async"'
         img = (f'<img src="{src}-sm.webp" srcset="{src}-sm.webp 1440w, {src}.webp 2880w" sizes="100vw" '
                f'width="{sec["w"]}" height="{sec["h"]}" alt="{c["name"]} case study — {sec["name"].split("·")[-1].strip()}" {eager}>')
+        m = mobile.section(c["slug"], sec, i)
+        d = " d-only" if m else ""
         if i == 0:
             top = 40 / sec["h"] * 100
-            figs.append(f'<div class="case-sec case-sec--hero">{img}<a class="case-sec__back" href="/#work" style="top:{top:.2f}%" aria-label="Back to all work"></a></div>')
+            figs.append(f'<div class="case-sec case-sec--hero{d}">{img}<a class="case-sec__back" href="/#work" style="top:{top:.2f}%" aria-label="Back to all work"></a></div>')
         else:
-            figs.append(f'<div class="case-sec" data-reveal>{img}</div>')
+            figs.append(f'<div class="case-sec{d}" data-reveal>{img}</div>')
+        if m:
+            figs.append(m)
     return head(f"{c['name']} — Case study · Isabella Lutz", c["sub"].replace("<br>", " ") + ".") + nav("dark") + f"""<main class="case">
 <h1 class="sr-only">{c['name']} — case study</h1>
 {chr(10).join(figs)}
