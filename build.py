@@ -158,7 +158,7 @@ def case_row(c, i):
 
 
 def home():
-    tags = "".join(f'<span class="tag" style="background:{b};color:{f};left:{x}%;top:{y}%;--d:{i * 0.07:.2f}s;--r:{(-1) ** i * (6 + i % 4 * 3)}deg">{t}</span>' for i, (t, b, f, x, y) in enumerate(TAGS))
+    _unused_tags = "".join(f'<span class="tag" style="background:{b};color:{f};left:{x}%;top:{y}%;--d:{i * 0.07:.2f}s;--r:{(-1) ** i * (6 + i % 4 * 3)}deg">{t}</span>' for i, (t, b, f, x, y) in enumerate(TAGS))
     steps = "".join(f"""    <article class="pcard" style="--c:{c}" data-reveal>
       <div class="pcard__top"><div><span>/0{i + 1}</span><span>Process</span></div><div class="pcard__icon" aria-hidden="true"></div></div>
       <div></div>
@@ -171,7 +171,7 @@ def home():
 """ for i, (t, d, m) in enumerate(NOTES))
     roles = "".join(f"""    <li class="role" data-reveal><div class="role__when"><span>W/{i + 1:03d}</span>{y}</div><div class="role__what"><h3>{r}</h3><span>{c}</span></div><p>{d}</p></li>
 """ for i, (y, r, c, d) in enumerate(ROLES))
-    resume_btn = f'<a class="pill pill--light hero__btn" href="{RESUME_URL}" download>Download resume&nbsp;↓</a>' if RESUME_URL else ""
+    resume_btn = f'<a class="pill pill--light hero__btn" href="{RESUME_URL}" download>Download resume&nbsp;↓</a>' if RESUME_URL else f'<a class="pill pill--light hero__btn" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn profile&nbsp;↗</a>'
     resume_full = f'<a class="pill pill--dark roles__cta" href="{RESUME_URL}" download>Download full resume&nbsp;↓</a>' if RESUME_URL else f'<a class="pill pill--dark roles__cta" href="{LINKEDIN}" target="_blank" rel="noopener">Full profile on LinkedIn&nbsp;↗</a>'
     return head("Isabella Lutz — Product Designer & Design Lead", "Designing products that work — and leading the teams that ship them. Product design, design systems and team leadership across B2B SaaS, e-commerce and data products.") + nav("dark") + f"""<main>
 <section class="hero">
@@ -221,11 +221,6 @@ def home():
     </div>
     <div class="photo" data-reveal>Your photo</div>
   </div>
-</section>
-
-<section class="work" aria-labelledby="work-title">
-  <h2 class="work__title" id="work-title" data-reveal>[The Work That <em>Excites</em> Me]</h2>
-  <div class="panel" data-panel><div class="panel__grid"></div>{tags}</div>
 </section>
 
 <section class="process" aria-label="How I approach design">
@@ -429,7 +424,7 @@ WORK_CATS = {"ferrum": "product web", "interschool": "product", "casa-aurelia": 
 def work_page():
     pills = "".join(f'<button class="wfilter{" is-on" if k == "all" else ""}" data-filter="{k}">{t}</button>' for k, t in WORK_FILTERS)
     cards = "".join(f"""    <a class="wcard" href="/work/{c['slug']}" data-cat="{WORK_CATS[c['slug']]}" data-reveal style="--d:{(i % 2) * .1:.1f}s">
-      <div class="wcard__img"><img src="/assets/img/work/{c['slug']}.webp" alt="{c['name']} mockup" width="1500" height="1000" loading="{'eager' if i < 2 else 'lazy'}"></div>
+      <div class="wcard__img"><img src="/assets/img/work/{c['slug']}.webp?v={hashlib.md5((ROOT / f"assets/img/work/{c['slug']}.webp").read_bytes()).hexdigest()[:8]}" alt="{c['name']} mockup" width="1500" height="1000" loading="{'eager' if i < 2 else 'lazy'}"></div>
       <div class="wcard__row"><h2>{c['name']}</h2><span>/{i + 1:02d}</span></div>
       <p>{c['sub'].replace('<br>', ' ')}.</p>
       <div class="wcard__tags">{''.join(f'<span>{t}</span>' for t in c['tags'])}</div>
