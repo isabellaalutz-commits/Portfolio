@@ -56,7 +56,7 @@ NOTES = [  # shorter case notes (pages to come)
     ("DIP", "A 90-page diagnostic designed to end in one score. Sold to 15+ accounts.", "Service design · Agency product"),
     ("Escudo", "Brand and website for an armored car rental, from scratch.", "Brand · Web"),
     ("Grupo Anderson’s", "Four restaurant brands, one direct line to the client’s marketing team.", "Web · 4 brands"),
-    ("Norte Digital", "A marketing agency brand built from scratch: logo, site and case studies.", "Brand · Web"),
+    ("Monkey Digital", "A marketing agency site: five services, case studies and a blog, every graphic drawn by hand.", "Web · Brand", "monkey-digital"),
 ]
 
 ROLES = [  # years, role, company, one line (from the CV)
@@ -167,8 +167,8 @@ def home():
 """ for i, (t, d, c) in enumerate(STEPS))
     skills = "".join(f'<li><span>/{i + 1:02d}</span>{s}<i aria-hidden="true"></i></li>' for i, s in enumerate(SKILLS))
     stats = "".join(f'<div class="stat" data-reveal style="--d:{i * .1:.1f}s"><strong>{a}</strong><span>{b}</span></div>' for i, (a, b) in enumerate(STATS))
-    notes = "".join(f"""    <li class="note" data-reveal style="--d:{i * .06:.2f}s"><span class="note__n">/0{i + 5}</span><h3>{t}</h3><p>{d}</p><span class="note__meta">{m}</span></li>
-""" for i, (t, d, m) in enumerate(NOTES))
+    notes = "".join((f'    <li class="note note--link" data-reveal style="--d:{i * .06:.2f}s"><a href="/work/{n[3]}"><span class="note__n">/0{i + 5}</span><h3>{n[0]}</h3><p>{n[1]}</p><span class="note__meta">{n[2]}&nbsp;&nbsp;·&nbsp;&nbsp;View case&nbsp;↗</span></a></li>\n' if len(n) > 3 else
+                     f'    <li class="note" data-reveal style="--d:{i * .06:.2f}s"><span class="note__n">/0{i + 5}</span><h3>{n[0]}</h3><p>{n[1]}</p><span class="note__meta">{n[2]}</span></li>\n') for i, n in enumerate(NOTES))
     roles = "".join(f"""    <li class="role" data-reveal><div class="role__when"><span>W/{i + 1:03d}</span>{y}</div><div class="role__what"><h3>{r}</h3><span>{c}</span></div><p>{d}</p></li>
 """ for i, (y, r, c, d) in enumerate(ROLES))
     resume_btn = f'<a class="pill pill--light hero__btn" href="{RESUME_URL}" download>Download resume&nbsp;↓</a>' if RESUME_URL else f'<a class="pill pill--light hero__btn" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn profile&nbsp;↗</a>'
@@ -449,6 +449,83 @@ def work_page():
 """ + footer(compact=True)
 
 
+SHORT = [dict(
+    slug="monkey-digital", n=8, name="Monkey Digital", c="#3F19AC",
+    sub="A website for a digital marketing agency — five service pages, case studies and a blog, each service with a graphic drawn for it.",
+    pills=["Web &amp; Brand Designer", "Marketing agency", "2026"],
+    lead="One site, five services, one way of drawing them.",
+    cols=[("The brief", "[What the agency asked for, and what existed before — confirm.]"),
+          ("What I did", "The brand and the whole site: home, five service pages, case studies, blog and contact, on desktop and mobile — plus the design system and every graphic on it, drawn by hand."),
+          ("What shipped", "[Live date and anything measurable — confirm.]")],
+    meta="Role&nbsp; Web &amp; brand designer &nbsp;·&nbsp; Year&nbsp; 2026 &nbsp;·&nbsp; Timeline&nbsp; [confirm] &nbsp;·&nbsp; Platforms&nbsp; Desktop + mobile &nbsp;·&nbsp; Tools&nbsp; Figma, [confirm]",
+    graphics=[("g1", "Performance marketing"), ("g2", "SEO &amp; content"), ("g3", "Websites built for SEO"), ("g4", "Multimedia"), ("g5", "Branding &amp; identity")],
+    colors=[("Dark Gray", "#232324", "Text, dark cards"), ("Night", "#271A54", "Header, footer, dark sections"), ("Blue", "#2561D9", "Primary call to action"),
+            ("Orange", "#DC4924", "Hover and send buttons"), ("Violet", "#3F19AC", "Brand symbol"), ("Lilac", "#9473F2", "Brand accent"), ("White", "#FFFFFF", "Surfaces")],
+    outcome="[One line on what happened after launch — confirm.]",
+    next=("ferrum", "Ferrum"),
+)]
+
+
+def _img(slug, k, alt, w, h, cls="", eager=False):
+    src = f"/assets/cases/{slug}/{k}"
+    return (f'<img class="{cls}" src="{src}-sm.webp" srcset="{src}-sm.webp 1200w, {src}.webp 2400w" sizes="(max-width: 900px) 100vw, 1376px" '
+            f'width="{w}" height="{h}" alt="{alt}" {"fetchpriority=high" if eager else "loading=lazy decoding=async"}>')
+
+
+def short_page(c):
+    sl = c["slug"]
+    pills = "".join(f"<span>{p}</span>" for p in c["pills"])
+    cols = "".join(f'<div><h3>{h}</h3><p>{b}</p></div>' for h, b in c["cols"])
+    gfx = "".join(f'<figure class="sc-gfx__item">{_img(sl, k, n, 2100, 1238)}<figcaption>{n}</figcaption></figure>' for k, n in c["graphics"])
+    sw = []
+    for i, (n, h, role) in enumerate(c["colors"]):
+        fg = "#FFFFFF" if _contrast(h, "#FFFFFF") >= _contrast(h, "#111111") else "#111111"
+        r = _contrast(h, fg); grade = "AAA" if r >= 7 else "AA" if r >= 4.5 else "AA large" if r >= 3 else "Below AA"
+        sw.append(f'<button class="swatch{" is-open" if i == 2 else ""}" style="--sw:{h};--fg:{fg}" aria-expanded="{"true" if i == 2 else "false"}"><span class="swatch__n">{i + 1:02d}</span><span class="swatch__hex">{h}</span>'
+                  f'<span class="swatch__info"><strong>{n}</strong><span>{h}&nbsp;&nbsp;·&nbsp;&nbsp;{role}</span><em>{grade} · {r:.1f}:1 with {"white" if fg == "#FFFFFF" else "dark"} text</em></span></button>')
+    nx_slug, nx_name = c["next"]
+    return head(f"{c['name']} — Short case · Isabella Lutz", c["sub"]) + nav("dark") + f"""<main class="sc" style="--accent:{c['c']}">
+<section class="sc-hero">
+  <a class="sc-back" href="/#work">←&nbsp;&nbsp;ALL WORK</a>
+  <span class="sc-kicker">/{c['n']:02d} — Short case</span>
+  <h1 class="sc-title"><span class="line-mask"><span>{c['name']}</span></span></h1>
+  <p class="sc-sub" data-reveal>{c['sub']}</p>
+  <div class="sc-pills" data-reveal>{pills}</div>
+  <div class="sc-cover" data-reveal>{_img(sl, "hero", c['name'] + " home page on a laptop", 2400, 1800, eager=True)}</div>
+</section>
+<section class="sc-over">
+  <span class="sc-eyebrow">/ Overview</span>
+  <h2 data-reveal>{c['lead']}</h2>
+  <div class="sc-cols" data-reveal>{cols}</div>
+  <p class="sc-meta">{c['meta']}</p>
+</section>
+<section class="sc-block sc-block--dark">
+  <div class="sc-head"><span class="sc-eyebrow">/ The site</span><h2 data-reveal>Every service page on the same structure.</h2><p>Hero with its own graphic, four benefits, an accordion with the approach, channels and an FAQ — so a sixth service is assembly, not design.</p></div>
+  <div class="sc-wide" data-reveal>{_img(sl, "pages", "Performance, SEO and branding pages in browser windows", 2400, 1600)}</div>
+</section>
+<section class="sc-block sc-block--light">
+  <div class="sc-head"><span class="sc-eyebrow">/ Drawn by hand</span><h2 data-reveal>One graphic per service, drawn for it.</h2><p>No stock illustrations: each service hero explains the work with its own vocabulary — campaign metrics, a traffic curve, a layout grid, an edit timeline.</p></div>
+  <div class="sc-gfx" data-reveal>{gfx}</div>
+  <p class="sc-hint">Swipe to see all five&nbsp;&nbsp;→</p>
+</section>
+<section class="sc-block sc-block--night">
+  <div class="sc-head"><span class="sc-eyebrow">/ The system</span><h2 data-reveal>Seven colours and a set of components, built once.</h2><p>A web palette for contrast and action, and the components every service page shares, each with its states. Each swatch opens on hover.</p></div>
+  <div class="ca-band sc-band" data-band>{"".join(sw)}</div>
+  <div class="sc-comp" data-reveal>{_img(sl, "components", "Header, buttons, chips, accordions, stages, result, form and blog components", 1376, 1431)}</div>
+</section>
+<section class="sc-full" data-reveal>{_img(sl, "duo", "Blog post and contact form on two phones", 2400, 1800)}</section>
+<section class="sc-over sc-over--end">
+  <span class="sc-eyebrow">/ Outcome</span>
+  <h2 data-reveal>{c['outcome']}</h2>
+</section>
+<a class="next-case" href="/work/{nx_slug}">
+  <span class="next-case__label">Next case</span>
+  <span class="next-case__title">{nx_name}<span class="next-case__arrow" aria-hidden="true">→</span></span>
+</a>
+</main>
+""" + footer(compact=True)
+
+
 def write(path, html):
     p = ROOT / path; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(html, encoding="utf-8"); print("wrote", path)
 
@@ -459,3 +536,5 @@ if __name__ == "__main__":
     write("work/index.html", work_page())
     for i, c in enumerate(CASES):
         write(f"work/{c['slug']}/index.html", case_page(c, CASES[(i + 1) % len(CASES)]))
+    for c in SHORT:
+        write(f"work/{c['slug']}/index.html", short_page(c))
