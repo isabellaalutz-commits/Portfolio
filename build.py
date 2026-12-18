@@ -459,6 +459,9 @@ SHORT = [dict(
           ("What shipped", "[Live date and anything measurable — confirm.]")],
     meta="Role&nbsp; Web &amp; brand designer &nbsp;·&nbsp; Year&nbsp; 2026 &nbsp;·&nbsp; Timeline&nbsp; [confirm] &nbsp;·&nbsp; Platforms&nbsp; Desktop + mobile &nbsp;·&nbsp; Tools&nbsp; Figma, [confirm]",
     url="monkeydigital.com",
+    pages=[("performance", "Performance marketing", 3717), ("seo", "SEO &amp; content", 3623), ("web", "Websites built for SEO", 3799),
+           ("multimedia", "Multimedia", 3831), ("branding", "Branding &amp; identity", 3725)],
+    graphics=[("g1", "Performance marketing"), ("g2", "SEO &amp; content"), ("g3", "Websites built for SEO"), ("g4", "Multimedia"), ("g5", "Branding &amp; identity")],
     kd=("Two decisions that let five services read as one agency.", "One structure every service page shares, and one graphic drawn for each service."),
     decisions=[
         ("One template for five services.", "Each service — performance, SEO, web, multimedia, branding — needed its own pitch, without designing five different sites.",
@@ -524,6 +527,8 @@ def short_page(c):
     <div class="sc-dec__cols"><div><span>The tension</span><p>{ten}</p></div><div><span>The decision</span><p class="is-ink">{dec}</p></div></div></div></div>
   {figs}
 </section>""")
+    pages = "".join(f'<figure class="sc-page"><div class="sc-page__win"><div class="sc-browser__bar"><i></i><i></i><i></i></div><div class="sc-page__view"><img src="/assets/cases/{sl}/p-{k}.webp" width="800" height="{h}" alt="{n} page" loading="lazy" decoding="async" style="--h:{h}"></div></div><figcaption>{n}</figcaption></figure>' for k, n, h in c["pages"])
+    gfx = "".join(f'<figure class="sc-gfx__item">{_img(sl, k, n + " graphic", 2480, 1416)}<figcaption>{n}</figcaption></figure>' for k, n in c["graphics"])
     nx_slug, nx_name = c["next"]
     return head(f"{c['name']} — Short case · Isabella Lutz", c["sub"]) + nav("dark") + f"""<main class="sc" style="--accent:{c['c']}">
 <section class="sc-hero">
@@ -540,15 +545,17 @@ def short_page(c):
   <div class="sc-cols" data-reveal>{cols}</div>
   <p class="sc-meta">{c['meta']}</p>
 </section>
-<section class="sc-browser"><div class="sc-browser__card" data-reveal><div class="sc-browser__win">
-  <div class="sc-browser__bar"><i></i><i></i><i></i><span>{c['url']}</span></div>
-  {_img(sl, "home", c['name'] + " home page", 2480, 1550)}
-</div></div></section>
-<section class="sc-kd">
-  <p class="sc-kd__big">Key decisions</p>
-  <h2 data-reveal>{c['kd'][0]}</h2><p>{c['kd'][1]}</p>
+<section class="sc-block sc-block--dark">
+  <div class="sc-head"><span class="sc-eyebrow">/ The site</span><h2 data-reveal>One template for five services.</h2><p>Each service needed its own pitch without designing five sites: a hero with its own graphic, the benefits, an accordion with the approach, the channels and an FAQ. Hover a page to scroll it.</p></div>
+  <div class="sc-pages" data-reveal>{pages}</div>
+  <p class="sc-hint">Swipe to see all five&nbsp;&nbsp;→</p>
 </section>
-{chr(10).join(decs)}
+<section class="sc-full" data-reveal>{_img(sl, "phones", "Performance marketing and contact pages on two phones", 2480, 1860)}</section>
+<section class="sc-block sc-block--light">
+  <div class="sc-head"><span class="sc-eyebrow">/ Drawn by hand</span><h2 data-reveal>One graphic per service, drawn for it.</h2><p>Marketing services are abstract, and stock images make every agency look the same. Each service hero explains the work with its own drawing, in the brand colours.</p></div>
+  <div class="sc-gfx" data-reveal>{gfx}</div>
+  <p class="sc-hint">Swipe to see all five&nbsp;&nbsp;→</p>
+</section>
 <section class="sc-block sc-block--night">
   <div class="sc-head"><span class="sc-eyebrow">/ Color ({len(c['colors'])})</span><h2 data-reveal>{c['color_head']}</h2><p>Each swatch opens on hover.</p></div>
 </section>
@@ -556,10 +563,6 @@ def short_page(c):
 <section class="sc-block sc-block--night">
   <div class="sc-head"><span class="sc-eyebrow">/ Components</span><h2 data-reveal>Built once, shared by every service page.</h2></div>
   {MONKEY_COMPONENTS}
-</section>
-<section class="sc-over sc-over--end">
-  <span class="sc-eyebrow">/ Outcome</span>
-  <h2 data-reveal>{c['outcome']}</h2>
 </section>
 <a class="next-case" href="/work/{nx_slug}">
   <span class="next-case__label">Next case</span>

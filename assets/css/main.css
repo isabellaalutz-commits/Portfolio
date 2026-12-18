@@ -636,3 +636,17 @@ html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
   .sc-dimg img { border-radius: min(var(--r), 16px); }
   .sc-band2 { height: auto; }
 }
+
+/* Short case · full service pages, scroll on hover */
+.sc-pages { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 12px; scrollbar-width: thin; }
+.sc-page { flex: 0 0 min(400px, 78vw); margin: 0; scroll-snap-align: start; }
+.sc-page__win { border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+.sc-page__win .sc-browser__bar { height: 30px; padding-left: 12px; gap: 6px; }
+.sc-page__win .sc-browser__bar i { width: 9px; height: 9px; }
+.sc-page__view { height: min(640px, 70vh); overflow: hidden; }
+.sc-page__view img { width: 100%; height: auto; display: block; transform: translateY(0); transition: transform 7s ease-in-out; }
+.sc-page:hover .sc-page__view img { transform: translateY(calc(-100% + min(640px, 70vh))); }
+.sc-page figcaption { margin-top: 12px; font-size: 13px; color: #9a9a9a; }
+.sc-block--dark .sc-hint { color: #9a9a9a; }
+@media (hover: none) { .sc-page__view { overflow-y: auto; -webkit-overflow-scrolling: touch; } }
+@media (prefers-reduced-motion: reduce) { .sc-page__view { overflow-y: auto; } .sc-page:hover .sc-page__view img { transform: none; } }
