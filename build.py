@@ -451,16 +451,26 @@ def work_page():
 
 SHORT = [dict(
     slug="monkey-digital", n=8, name="Monkey Digital", c="#3F19AC",
-    sub="A website for a digital marketing agency — five service pages, case studies and a blog, each service with a graphic drawn for it.",
+    sub="A website for a digital marketing agency — five services, case studies and a blog, on one system.",
     pills=["Web &amp; Brand Designer", "Marketing agency", "2026"],
-    lead="One site, five services, one way of drawing them.",
-    cols=[("The brief", "[What the agency asked for, and what existed before — confirm.]"),
-          ("What I did", "The brand and the whole site: home, five service pages, case studies, blog and contact, on desktop and mobile — plus the design system and every graphic on it, drawn by hand."),
+    lead="One site for five services that had to read as one agency.",
+    cols=[("The problem", "[What the agency had before and what it asked for — confirm.]"),
+          ("What I did", "The brand and the whole site: home, five service pages, case studies, blog and contact, on desktop and mobile, with its design system and a graphic drawn for each service."),
           ("What shipped", "[Live date and anything measurable — confirm.]")],
     meta="Role&nbsp; Web &amp; brand designer &nbsp;·&nbsp; Year&nbsp; 2026 &nbsp;·&nbsp; Timeline&nbsp; [confirm] &nbsp;·&nbsp; Platforms&nbsp; Desktop + mobile &nbsp;·&nbsp; Tools&nbsp; Figma, [confirm]",
-    graphics=[("g1", "Performance marketing"), ("g2", "SEO &amp; content"), ("g3", "Websites built for SEO"), ("g4", "Multimedia"), ("g5", "Branding &amp; identity")],
+    url="monkeydigital.com",
+    kd=("Two decisions that let five services read as one agency.", "One structure every service page shares, and one graphic drawn for each service."),
+    decisions=[
+        ("One template for five services.", "Each service — performance, SEO, web, multimedia, branding — needed its own pitch, without designing five different sites.",
+         "One service template: a hero with its own graphic, the benefits, an accordion with the approach, the channels and an FAQ. A new service is assembly, not design.",
+         [("phones", "Performance marketing and contact pages on two phones", 1860, 8)]),
+        ("One graphic per service, drawn by hand.", "Marketing services are abstract; stock images make every agency look the same.",
+         "Each service hero explains the work with its own drawing — campaign terms falling into place, a traffic curve, a layout grid — in the brand colours.",
+         [("g1", "Performance marketing graphic", 1416, 0), ("g2", "SEO and content graphic", 1416, 0)]),
+    ],
     colors=[("Dark Gray", "#232324", "Text, dark cards"), ("Night", "#271A54", "Header, footer, dark sections"), ("Blue", "#2561D9", "Primary call to action"),
             ("Orange", "#DC4924", "Hover and send buttons"), ("Violet", "#3F19AC", "Brand symbol"), ("Lilac", "#9473F2", "Brand accent"), ("White", "#FFFFFF", "Surfaces")],
+    color_head="Night violet for the brand, blue to act, orange on hover.",
     outcome="[One line on what happened after launch — confirm.]",
     next=("ferrum", "Ferrum"),
 )]
@@ -472,17 +482,48 @@ def _img(slug, k, alt, w, h, cls="", eager=False):
             f'width="{w}" height="{h}" alt="{alt}" {"fetchpriority=high" if eager else "loading=lazy decoding=async"}>')
 
 
+MONKEY_COMPONENTS = """<div class="mk" data-reveal>
+  <div class="mk-tile mk-w100"><span class="mk-lab">Header · desktop</span>
+    <div class="mk-hdr"><img src="/assets/cases/monkey-digital/logo-white.webp" width="160" height="46" alt="Monkey Digital logo"><nav><span>Servicios</span><span>Casos de éxito</span><span>Empresa</span></nav><span class="mk-btn mk-blue">GO&nbsp;→</span></div></div>
+  <div class="mk-tile mk-w66"><span class="mk-lab">Button · type × state</span>
+    <div class="mk-row"><span class="mk-st">Default</span><span class="mk-btn mk-blue">Solicitar diagnóstico&nbsp;→</span><span class="mk-link">Agenda una consultoría&nbsp;→</span><span class="mk-chip">Estrategia de Contenidos</span><span class="mk-btn mk-ghost">Casos de éxito&nbsp;→</span></div>
+    <div class="mk-row"><span class="mk-st">Hover</span><span class="mk-btn mk-orange">Solicitar diagnóstico&nbsp;→</span><span class="mk-link mk-link--hover">Agenda una consultoría&nbsp;→</span><span class="mk-chip mk-chip--on">Estrategia de Contenidos</span><span class="mk-btn mk-blue">Casos de éxito&nbsp;→</span></div></div>
+  <div class="mk-tile mk-w33"><span class="mk-lab">Interest chips · selected / default</span>
+    <div class="mk-dark mk-chips"><span class="mk-chip mk-chip--on">SEO</span><span class="mk-chip">Estrategia de Contenidos</span><span class="mk-chip">Branding</span><span class="mk-chip">Creación de sitio web</span><span class="mk-chip">Edición de Video</span><span class="mk-chip">Otro</span></div></div>
+  <div class="mk-tile mk-w66"><span class="mk-lab">Growth-system stage · four states</span>
+    <div class="mk-stages"><span class="mk-s1">Diagnóstico</span><span class="mk-s2">Estrategia</span><span class="mk-s3">Ejecución</span><span class="mk-s4">Escalamiento</span></div>
+    <div class="mk-cards"><div class="mk-s1"><b>Diagnóstico estratégico</b>Entendemos dónde estás para definir hacia dónde ir.</div><div class="mk-s2"><b>Definición del roadmap</b>Convertimos el análisis en un plan accionable.</div><div class="mk-s3"><b>Implementación</b>Ejecutamos con foco en resultados, no en tareas.</div><div class="mk-s4"><b>Medición y evolución</b>Transformamos datos en decisiones de crecimiento.</div></div></div>
+  <div class="mk-tile mk-w33"><span class="mk-lab">Result card · default / hover</span>
+    <div class="mk-results"><div class="mk-res"><strong>+400%</strong>Retorno promedio en campañas de performance marketing.</div><div class="mk-res mk-res--hover"><strong>+400%</strong>Retorno promedio en campañas de performance marketing.</div></div></div>
+  <div class="mk-tile mk-w66"><span class="mk-lab">FAQ accordion · closed / open</span>
+    <div class="mk-faq"><div><b>¿El contenido se adapta a redes sociales?</b><i>+</i></div><div><b>¿Se pueden producir contenidos educativos o corporativos?</b><i>—</i><p>Sí. También trabajamos con contenido institucional, educativo y de posicionamiento profesional.</p></div></div></div>
+  <div class="mk-tile mk-w33"><span class="mk-lab">Form field · default / focus</span>
+    <div class="mk-dark mk-form"><label>Nombre<span></span></label><label class="is-focus">Email<em>jane@empresa.com</em><span></span></label><span class="mk-btn mk-orange mk-full">Enviar</span></div></div>
+  <div class="mk-tile mk-w66"><span class="mk-lab">Approach accordion · numbered</span>
+    <div class="mk-num"><div><b><u>03.</u> Rendimiento y velocidad</b><i>+</i></div><div><b><u>04.</u> Escalabilidad digital</b><i>—</i><p>El sitio se desarrolla pensando en su evolución futura: SEO, campañas, contenido multimedia y nuevas secciones.</p><p class="mk-blue-t">De esta forma el sitio se convierte en una base sólida para el crecimiento.</p></div></div></div>
+  <div class="mk-tile mk-w33"><span class="mk-lab">Blog card</span>
+    <div class="mk-blog"><div class="mk-meta"><span><i></i>Autor</span><span>10 Agosto 24</span></div><div class="mk-ph"></div><b>Tendencias clave en marketing digital para 2025</b></div></div>
+</div>"""
+
+
 def short_page(c):
     sl = c["slug"]
     pills = "".join(f"<span>{p}</span>" for p in c["pills"])
     cols = "".join(f'<div><h3>{h}</h3><p>{b}</p></div>' for h, b in c["cols"])
-    gfx = "".join(f'<figure class="sc-gfx__item">{_img(sl, k, n, 2100, 1238)}<figcaption>{n}</figcaption></figure>' for k, n in c["graphics"])
     sw = []
     for i, (n, h, role) in enumerate(c["colors"]):
         fg = "#FFFFFF" if _contrast(h, "#FFFFFF") >= _contrast(h, "#111111") else "#111111"
         r = _contrast(h, fg); grade = "AAA" if r >= 7 else "AA" if r >= 4.5 else "AA large" if r >= 3 else "Below AA"
         sw.append(f'<button class="swatch{" is-open" if i == 2 else ""}" style="--sw:{h};--fg:{fg}" aria-expanded="{"true" if i == 2 else "false"}"><span class="swatch__n">{i + 1:02d}</span><span class="swatch__hex">{h}</span>'
                   f'<span class="swatch__info"><strong>{n}</strong><span>{h}&nbsp;&nbsp;·&nbsp;&nbsp;{role}</span><em>{grade} · {r:.1f}:1 with {"white" if fg == "#FFFFFF" else "dark"} text</em></span></button>')
+    decs = []
+    for i, (t, ten, dec, imgs) in enumerate(c["decisions"]):
+        figs = "".join(f'<figure class="sc-dimg" style="--r:{r}px" data-reveal>{_img(sl, k, alt, 2480, h)}</figure>' for k, alt, h, r in imgs)
+        decs.append(f"""<section class="sc-dec{' sc-dec--alt' if i % 2 == 0 else ''}">
+  <div class="sc-dec__head"><span class="sc-dec__n">{i + 1:02d}</span><div><h2 data-reveal>{t}</h2>
+    <div class="sc-dec__cols"><div><span>The tension</span><p>{ten}</p></div><div><span>The decision</span><p class="is-ink">{dec}</p></div></div></div></div>
+  {figs}
+</section>""")
     nx_slug, nx_name = c["next"]
     return head(f"{c['name']} — Short case · Isabella Lutz", c["sub"]) + nav("dark") + f"""<main class="sc" style="--accent:{c['c']}">
 <section class="sc-hero">
@@ -491,7 +532,7 @@ def short_page(c):
   <h1 class="sc-title"><span class="line-mask"><span>{c['name']}</span></span></h1>
   <p class="sc-sub" data-reveal>{c['sub']}</p>
   <div class="sc-pills" data-reveal>{pills}</div>
-  <div class="sc-cover" data-reveal>{_img(sl, "hero", c['name'] + " home page on a laptop", 2400, 1800, eager=True)}</div>
+  <div class="sc-cover" data-reveal>{_img(sl, "hero", c['name'] + " home page on a laptop", 2480, 1860, eager=True)}</div>
 </section>
 <section class="sc-over">
   <span class="sc-eyebrow">/ Overview</span>
@@ -499,21 +540,23 @@ def short_page(c):
   <div class="sc-cols" data-reveal>{cols}</div>
   <p class="sc-meta">{c['meta']}</p>
 </section>
-<section class="sc-block sc-block--dark">
-  <div class="sc-head"><span class="sc-eyebrow">/ The site</span><h2 data-reveal>Every service page on the same structure.</h2><p>Hero with its own graphic, four benefits, an accordion with the approach, channels and an FAQ — so a sixth service is assembly, not design.</p></div>
-  <div class="sc-wide" data-reveal>{_img(sl, "pages", "Performance, SEO and branding pages in browser windows", 2400, 1600)}</div>
+<section class="sc-browser"><div class="sc-browser__card" data-reveal><div class="sc-browser__win">
+  <div class="sc-browser__bar"><i></i><i></i><i></i><span>{c['url']}</span></div>
+  {_img(sl, "home", c['name'] + " home page", 2480, 1550)}
+</div></div></section>
+<section class="sc-kd">
+  <p class="sc-kd__big">Key decisions</p>
+  <h2 data-reveal>{c['kd'][0]}</h2><p>{c['kd'][1]}</p>
 </section>
-<section class="sc-block sc-block--light">
-  <div class="sc-head"><span class="sc-eyebrow">/ Drawn by hand</span><h2 data-reveal>One graphic per service, drawn for it.</h2><p>No stock illustrations: each service hero explains the work with its own vocabulary — campaign metrics, a traffic curve, a layout grid, an edit timeline.</p></div>
-  <div class="sc-gfx" data-reveal>{gfx}</div>
-  <p class="sc-hint">Swipe to see all five&nbsp;&nbsp;→</p>
-</section>
+{chr(10).join(decs)}
 <section class="sc-block sc-block--night">
-  <div class="sc-head"><span class="sc-eyebrow">/ The system</span><h2 data-reveal>Seven colours and a set of components, built once.</h2><p>A web palette for contrast and action, and the components every service page shares, each with its states. Each swatch opens on hover.</p></div>
-  <div class="ca-band sc-band" data-band>{"".join(sw)}</div>
-  <div class="sc-comp" data-reveal>{_img(sl, "components", "Header, buttons, chips, accordions, stages, result, form and blog components", 1376, 1431)}</div>
+  <div class="sc-head"><span class="sc-eyebrow">/ Color ({len(c['colors'])})</span><h2 data-reveal>{c['color_head']}</h2><p>Each swatch opens on hover.</p></div>
 </section>
-<section class="sc-full" data-reveal>{_img(sl, "duo", "Blog post and contact form on two phones", 2400, 1800)}</section>
+<div class="ca-band sc-band2" data-band style="background:#271A54">{"".join(sw)}</div>
+<section class="sc-block sc-block--night">
+  <div class="sc-head"><span class="sc-eyebrow">/ Components</span><h2 data-reveal>Built once, shared by every service page.</h2></div>
+  {MONKEY_COMPONENTS}
+</section>
 <section class="sc-over sc-over--end">
   <span class="sc-eyebrow">/ Outcome</span>
   <h2 data-reveal>{c['outcome']}</h2>
